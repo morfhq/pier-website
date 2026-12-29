@@ -1,10 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { brand } from "@/lib/brand";
 import { getDictionary, type Locale } from "@/lib/i18n";
-import { allPages, ogCard, pageOs, type PageId } from "@/lib/pages";
+import { pageOs, type PageId } from "@/lib/pages";
 
 const size = { width: 1200, height: 630 };
 
@@ -21,7 +20,6 @@ function Mark() {
   );
 }
 
-// Lidos só ao gerar uma imagem que existe: um endereço errado responde 404 sem tocar no disco.
 async function loadAssets() {
   const [font, wave] = await Promise.all([
     readFile(join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf")),
@@ -30,26 +28,14 @@ async function loadAssets() {
   return { font, wave: `data:image/png;base64,${wave.toString("base64")}` };
 }
 
-// Todas as imagens saem prontas do build. Na Vercel, gerá-las sob demanda respondia 500.
-export function generateStaticParams() {
-  return allPages.map(({ locale, page }) => ({ card: ogCard(locale, page) }));
-}
-
-export async function GET(_: Request, { params }: { params: Promise<{ card: string }> }) {
-  const { card } = await params;
-  const match = allPages.find(({ locale, page }) => ogCard(locale, page) === card);
-  if (!match) return new Response("Not found", { status: 404 });
-  return new Response(await renderCard(match), { headers: { "content-type": "image/png" } });
-}
-
-// O cache é o que deixa a rota estática: ler arquivos fora dele a tornaria dinâmica.
-async function renderCard(match: { locale: Locale; page: PageId }) {
-  "use cache";
-  cacheLife("max");
-
-  const t = getDictionary(match.locale);
-  const home = match.page === "home";
-  const title = match.page === "home" ? t.hero.titleTop : t.platforms[pageOs[match.page]].title;
+/**
+ * Desenha a imagem de compartilhamento de uma página. Só `pnpm og` chama isto: os PNGs ficam em
+ * public/og, porque como rota eles respondiam 500 na Vercel.
+ */
+export async function renderOgImage({ locale, page }: { locale: Locale; page: PageId }) {
+  const t = getDictionary(locale);
+  const home = page === "home";
+  const title = page === "home" ? t.hero.titleTop : t.platforms[pageOs[page]].title;
   const { font, wave } = await loadAssets();
   const image = new ImageResponse(
     <div
@@ -104,5 +90,5 @@ async function renderCard(match: { locale: Locale; page: PageId }) {
     </div>,
     { ...size, fonts: [{ name: "Geist", data: font, weight: 600, style: "normal" }] },
   );
-  return image.arrayBuffer();
+  return Buffer.from(await image.arrayBuffer());
 }

@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "og": "UPDATE_OG=1 vitest run tests/og.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

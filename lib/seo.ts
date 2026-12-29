@@ -16,10 +16,10 @@ export const languages = (page: PageId): Record<string, string> => ({
 export const absoluteUrl = (path: string) => `${siteUrl}${path}`;
 
 /**
- * URL da imagem gerada no build por `app/og/[card]/route.tsx`. Aumente a versão ao mudar o desenho:
+ * URL da imagem em public/og, desenhada por `lib/ogImage.tsx` (`pnpm og`). Aumente a versão ao mudar o desenho:
  * WhatsApp, Discord e outros guardam a imagem antiga pela URL.
  */
-export const ogImagePath = (locale: Locale, page: PageId) => `/og/${ogCard(locale, page)}?v=2`;
+export const ogImagePath = (locale: Locale, page: PageId) => `/og/${ogCard(locale, page)}?v=3`;
 
 const pageMeta = (t: Dictionary, page: PageId) =>
   page === "home" ? t.meta : t.platforms[pageOs[page]].meta;
