@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/", destination: "/en" },
-      { source: "/:path((?!(?:en|pt-br|og|_next)(?:/|$)).+)", destination: "/en/:path" },
+      { source: "/:path((?!(?:en|pt-br|_next)(?:/|$)).+)", destination: "/en/:path" },
     ];
   },
   async redirects() {

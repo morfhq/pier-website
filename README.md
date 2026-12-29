@@ -60,13 +60,13 @@ app/
     layout.tsx          layout raiz por idioma: <html lang>, fontes e viewport
     page.tsx            a landing
     windows/ macos/ linux/  página de cada sistema (todas usam components/PlatformPage.tsx)
-  og/[card]/route.tsx   imagens de compartilhamento, uma por página e idioma, geradas no build
   llms.txt/route.ts     resumo do Pier em Markdown para IAs (lib/llms.ts)
   global-not-found.tsx  página 404
   apple-icon.tsx  icon.svg  favicon.ico  manifest.ts  sitemap.ts  robots.ts
   globals.css           tokens do @theme, vidro, temas dos widgets e animações de rolagem
 assets/apps/            ícones SVG dos apps da demo
 assets/og/              onda em pontos das imagens de compartilhamento
+public/og/              imagens de compartilhamento prontas, uma por página e idioma
 components/             seções da página; DockDemo/ é a demo interativa
   WidgetsGallery.tsx    galeria de widgets (servidor): lista os tiles e agrupa por categoria
   WidgetsShowcase.tsx   filtros, animações e fileiras do mobile (cliente)
@@ -96,7 +96,8 @@ Para adicionar um idioma:
 
 ### SEO e IAs
 
-- **Páginas:** para criar uma, inclua-a em `lib/pages.ts`. Sitemap, hreflang, canonical e imagem de compartilhamento vêm do registro.
+- **Páginas:** para criar uma, inclua-a em `lib/pages.ts`. Sitemap, hreflang e canonical vêm do registro.
+- **Imagens de compartilhamento:** o desenho fica em `lib/ogImage.tsx` e os PNGs em `public/og`. Ao mudar o desenho, um título ou criar uma página, rode `pnpm og` e aumente a versão em `ogImagePath` (`lib/seo.ts`). Um teste falha se os PNGs ficarem desatualizados.
 - **Fatos:** requisitos, limites e instruções vêm do [guia do app](https://github.com/pier-dock/pier-dock/blob/main/docs/guide.md). Quando ele mudar, atualize `lib/i18n/platforms.*.ts` e `faq` nos dicionários.
 - **FAQ:** a seção visível, o `FAQPage` do JSON-LD e o `llms.txt` usam o mesmo texto. Cada resposta deve fazer sentido sozinha, já na primeira frase. `pages` acrescenta links para as páginas de sistema.
 - **Robôs:** todos liberados, inclusive os de treino de IA (`app/robots.ts`).
