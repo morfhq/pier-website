@@ -1,39 +1,51 @@
-import { localeInfo, localePath, locales, type Dictionary, type Locale } from "@/lib/i18n";
+import { localeInfo, locales, type Dictionary, type Locale } from "@/lib/i18n";
+import { pagePath, type PageId } from "@/lib/pages";
 import { links } from "@/lib/site";
 import { HeaderCta } from "./HeaderCta";
 import { LogoMark } from "./Logo";
+import { SystemsMenu } from "./SystemsMenu";
 
 const navLink =
   "flex h-9 items-center rounded-[9px] px-3 text-fg-3 transition-colors hover:bg-white/6 hover:text-fg";
 
-type HeaderProps = { t: Dictionary["nav"]; locale: Locale };
+type HeaderProps = {
+  t: Dictionary["nav"];
+  notes: Dictionary["systems"]["notes"];
+  locale: Locale;
+  page: PageId;
+};
 
-export function Header({ t, locale }: HeaderProps) {
+export function Header({ t, notes, locale, page }: HeaderProps) {
+  // Fora da home, as âncoras voltam para ela.
+  const home = page === "home" ? "" : pagePath(locale, "home");
   return (
     <header className="pointer-events-none sticky top-4 z-20 mt-4 flex intro-header justify-center px-4">
       <div className="pointer-events-auto flex h-14 w-full max-w-[760px] items-center gap-2 rounded-[16px] pr-2 pl-3.5 glass-nav">
         <a
-          href="#top"
+          href={home || "#top"}
           aria-label={t.home}
           className="flex h-10 items-center gap-2 pr-1.5 text-[17px] font-bold tracking-[-0.04em] text-fg"
         >
           <LogoMark size={24} />
           pier
         </a>
-        <nav aria-label={t.label} className="hidden flex-1 justify-center sm:flex">
+        <nav aria-label={t.label} className="hidden flex-1 justify-center md:flex">
           <ul className="m-0 flex list-none gap-0.5 p-0 text-sm">
             <li>
-              <a href="#features" className={navLink}>
+              <a href={`${home}#features`} className={navLink}>
                 {t.features}
               </a>
             </li>
             <li>
-              <a href="#widgets" className={navLink}>
+              <a href={`${home}#widgets`} className={navLink}>
                 {t.widgets}
               </a>
             </li>
             <li>
-              <a href="#download" className={navLink}>
+              <SystemsMenu t={t} notes={notes} locale={locale} page={page} className={navLink} />
+            </li>
+            <li>
+              <a href={`${home}#download`} className={navLink}>
                 {t.download}
               </a>
             </li>
@@ -66,7 +78,7 @@ export function Header({ t, locale }: HeaderProps) {
                     </span>
                   ) : (
                     <a
-                      href={localePath[l]}
+                      href={pagePath(l, page)}
                       hrefLang={info.htmlLang}
                       lang={info.htmlLang}
                       title={info.switchLabel}
@@ -80,7 +92,7 @@ export function Header({ t, locale }: HeaderProps) {
               );
             })}
           </ul>
-          <HeaderCta label={t.cta} />
+          <HeaderCta label={t.cta} downloadHref={`${home}#download`} />
         </div>
       </div>
     </header>

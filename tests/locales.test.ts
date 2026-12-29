@@ -42,7 +42,7 @@ describe("registro de idiomas", () => {
 
   it("o hreflang do SEO cobre todos os idiomas, apontando para o caminho de cada um", () => {
     for (const locale of locales) {
-      expect(languages[localeInfo[locale].htmlLang], locale).toBe(localePath[locale]);
+      expect(languages("home")[localeInfo[locale].htmlLang], locale).toBe(localePath[locale]);
     }
   });
 });

@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
-import { buildMetadata } from "@/lib/seo";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -22,12 +20,6 @@ export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
-}
-
-export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
-  return buildMetadata(getDictionary(lang), lang);
 }
 
 export { viewport } from "@/lib/seo";

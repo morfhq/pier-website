@@ -1,36 +1,97 @@
 import { describe, expect, it } from "vitest";
-import { getDictionary, localePath, locales } from "@/lib/i18n";
-import { buildJsonLd, buildMetadata, languages, ogImagePath } from "@/lib/seo";
+import robots, { aiCrawlers } from "@/app/robots";
+import sitemap from "@/app/sitemap";
+import { getDictionary } from "@/lib/i18n";
+import { buildLlmsTxt } from "@/lib/llms";
+import { allPages, pageOs, pagePath, platformPages } from "@/lib/pages";
+import { absoluteUrl, buildJsonLd, buildMetadata, languages, ogImagePath } from "@/lib/seo";
 
-describe.each(locales)("SEO em %s", (locale) => {
+const version = "1.4.0";
+type Node = { "@type": string } & Record<string, unknown>;
+
+describe.each(allPages)("SEO de $page em $locale", ({ locale, page }) => {
   const t = getDictionary(locale);
+  const meta = buildMetadata(t, locale, page);
+  const graph = buildJsonLd({ t, locale, version, page })["@graph"] as Node[];
+  const node = (type: string) => graph.find((n) => n["@type"] === type);
 
-  it("mantém a description em até 155 caracteres", () => {
-    expect(t.meta.description.length).toBeLessThanOrEqual(155);
+  it("mantém título e description num tamanho que o Google mostra inteiro", () => {
+    expect(String(meta.title).length).toBeLessThanOrEqual(60);
+    expect(meta.description?.length).toBeLessThanOrEqual(155);
   });
 
-  it("usa o template de título da marca e o canonical do idioma", () => {
-    const meta = buildMetadata(t, locale);
-    expect(meta.title).toMatchObject({ template: "%s · Pier" });
-    expect(meta.alternates?.canonical).toBe(localePath[locale]);
-  });
-
-  it("descreve o app como SoftwareApplication gratuito nos três sistemas", () => {
-    const app = buildJsonLd(t, locale, "1.4.0")["@graph"][0];
-    expect(app).toMatchObject({
-      "@type": "SoftwareApplication",
-      operatingSystem: "macOS, Windows, Linux",
-      applicationCategory: "UtilitiesApplication",
-      offers: { price: 0 },
-      inLanguage: t.lang,
-      softwareVersion: "1.4.0",
+  it("aponta canonical, hreflang e imagem para a própria página", () => {
+    expect(meta.alternates).toEqual({
+      canonical: pagePath(locale, page),
+      languages: languages(page),
     });
-    expect(app?.screenshot).toContain(ogImagePath(locale));
+    expect(meta.openGraph?.images).toMatchObject([{ url: ogImagePath(locale, page) }]);
   });
+
+  it("descreve o app como gratuito, com a licença e a versão", () => {
+    expect(node("SoftwareApplication")).toMatchObject({
+      applicationCategory: "UtilitiesApplication",
+      offers: { price: 0, priceCurrency: t.currency },
+      softwareVersion: version,
+      license: expect.stringContaining("GPL-3.0"),
+      operatingSystem: page === "home" ? "Windows, macOS, Linux" : expect.any(String),
+    });
+  });
+
+  it("publica no FAQPage as mesmas perguntas da página", () => {
+    const items = page === "home" ? t.faq.items : t.platforms[pageOs[page]].faq;
+    expect(node("FAQPage")?.mainEntity).toEqual(
+      items.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    );
+  });
+
+  it("só tem trilha de navegação fora da home", () => {
+    expect(Boolean(node("BreadcrumbList"))).toBe(page !== "home");
+  });
+});
+
+it("nenhuma página repete título ou description", () => {
+  const metas = allPages.map(({ locale, page }) =>
+    buildMetadata(getDictionary(locale), locale, page),
+  );
+  expect(new Set(metas.map((m) => m.title)).size).toBe(allPages.length);
+  expect(new Set(metas.map((m) => m.description)).size).toBe(allPages.length);
 });
 
 describe("hreflang", () => {
   it("serve o inglês na raiz e o português em /pt-br", () => {
-    expect(languages).toEqual({ en: "/", "pt-BR": "/pt-br", "x-default": "/" });
+    expect(languages("home")).toEqual({ en: "/", "pt-BR": "/pt-br", "x-default": "/" });
+    expect(languages("linux")).toEqual({
+      en: "/linux",
+      "pt-BR": "/pt-br/linux",
+      "x-default": "/linux",
+    });
   });
+});
+
+it("o sitemap lista todas as páginas nos dois idiomas", () => {
+  const urls = sitemap().map((entry) => entry.url);
+  expect(urls).toHaveLength(8);
+  expect(urls).toContain(absoluteUrl("/pt-br/windows"));
+});
+
+it("o robots.txt não bloqueia ninguém e cita os robôs de IA", () => {
+  const { rules } = robots();
+  expect(rules).toEqual([
+    { userAgent: "*", allow: "/" },
+    { userAgent: aiCrawlers, allow: "/" },
+  ]);
+});
+
+it("o llms.txt traz a versão, a licença, a FAQ e o link de cada sistema", () => {
+  const text = buildLlmsTxt(version);
+  expect(text.startsWith("# Pier\n")).toBe(true);
+  expect(text).toContain(`Current version: ${version}`);
+  expect(text).toContain("GPL-3.0-or-later");
+  for (const page of platformPages) expect(text).toContain(absoluteUrl(pagePath("en", page)));
+  for (const { q } of getDictionary("en").faq.items) expect(text).toContain(q);
 });

@@ -1,13 +1,14 @@
 import type { Dictionary } from "./en";
+import { platformsPtBR } from "./platforms.pt-BR";
 
 export const ptBR: Dictionary = {
   lang: "pt-BR",
   ogLocale: "pt_BR",
   currency: "BRL",
   meta: {
-    title: "Pier — a dock para macOS, Windows e Linux",
+    title: "Pier: dock gratuita para Windows, macOS e Linux",
     description:
-      "Pier é uma dock gratuita e de código aberto para macOS, Windows e Linux, com vidro líquido, widgets e um atalho de teclado para cada app.",
+      "Pier é uma dock gratuita e de código aberto que substitui a barra de tarefas do Windows, o Dock do macOS ou o Dash do GNOME, com apps e widgets.",
     keywords: [
       "dock",
       "dock para Windows",
@@ -31,6 +32,7 @@ export const ptBR: Dictionary = {
     home: "Pier, início",
     features: "Recursos",
     widgets: "Widgets",
+    systems: "Sistemas",
     download: "Download",
     github: "GitHub",
     githubLabel: "Código do Pier no GitHub",
@@ -49,6 +51,8 @@ export const ptBR: Dictionary = {
     mobileCopied: "Link copiado",
     demoLabel: "Demonstração interativa da dock do Pier",
   },
+  manifesto:
+    "Você olha para a barra na borda da tela o dia inteiro. O Pier faz valer a pena: seus apps, a música que está tocando, a próxima reunião, o pull request que espera por você. Gratuito e de código aberto, no Windows, no macOS e no Linux.",
   features: {
     eyebrow: "Recursos",
     title: "Tudo o que você usa o dia todo, num lugar só.",
@@ -66,8 +70,8 @@ export const ptBR: Dictionary = {
       body: "{keys} 1 a 9 abre ou foca o app fixado. Se ele já está na frente, minimiza.",
     },
     platforms: {
-      title: "Um app, três sistemas",
-      body: "A mesma dock e as mesmas configurações no macOS, no Windows e no Linux. Exporte e leve para outra máquina.",
+      title: "Leve sua dock com você",
+      body: "Exporte suas configurações e importe em outro computador, seja ele macOS, Windows ou Linux.",
     },
     claude: {
       title: "Companhia para a sua dock",
@@ -143,12 +147,77 @@ export const ptBR: Dictionary = {
     pomodoro: { phase: "Foco · 2 de 4" },
     weather: { condition: "Ensolarado", alert: "Chuva às 16h" },
   },
+  systems: {
+    title: { lead: "Escolha seu sistema.", rest: "O Pier assume o lugar da barra dele." },
+    notes: {
+      win: "Substitui a barra de tarefas e mantém os ícones da bandeja.",
+      mac: "Esconde o Dock e traz os widgets que ele nunca teve.",
+      linux: "No GNOME e no KDE Plasma, em Wayland ou X11.",
+    },
+  },
+  faq: {
+    title: { lead: "Perguntas.", rest: "Respostas diretas." },
+    items: [
+      {
+        q: "O que é o Pier?",
+        a: "Pier é uma dock gratuita e de código aberto para Windows, macOS e Linux. Ela reúne seus apps, janelas abertas e widgets numa barra de vidro, em qualquer borda da tela.",
+      },
+      {
+        q: "O Pier é gratuito?",
+        a: "Sim. O Pier é gratuito e o código é aberto, sob a licença GPL-3.0 ou posterior.",
+      },
+      {
+        q: "Em quais sistemas o Pier funciona?",
+        a: "Windows 10 e 11 (x64), macOS 12 ou mais recente (Apple Silicon e Intel) e Linux x86_64 com GNOME 45 a 51 ou KDE Plasma 6.",
+        pages: ["windows", "macos", "linux"],
+      },
+      {
+        q: "O Pier substitui a barra de tarefas ou o Dock?",
+        a: "Sim, se você quiser. Na primeira abertura, o Pier pergunta se deve substituir a barra de tarefas do Windows, o Dock do macOS ou o Dash do GNOME. Ao fechar, ele devolve a barra original.",
+        pages: ["windows", "macos", "linux"],
+      },
+      {
+        q: "Quais widgets o Pier tem?",
+        a: "Player de mídia, GitHub, clima, agenda, lembretes, Pomodoro, uso do sistema, rede, volume, Bluetooth, bateria, notificações, mercado, uso de IA, Git, portas locais e GitHub Actions, entre outros.",
+      },
+      {
+        q: "O Pier funciona com agentes de IA para programação?",
+        a: "Sim. O Pier mostra as sessões do Claude Code, Codex, opencode e Gemini CLI, e um clique leva ao terminal ou à IDE que iniciou cada uma.",
+      },
+      {
+        q: "Em quais idiomas o Pier está disponível?",
+        a: "O app está disponível em português, inglês e turco.",
+      },
+      {
+        q: "Por que o sistema avisa quando instalo o Pier?",
+        a: "Porque os instaladores para Windows e macOS ainda não têm assinatura de código. A página de cada sistema mostra como liberar a primeira abertura.",
+        pages: ["windows", "macos"],
+        hash: "install",
+      },
+    ],
+  },
+  platforms: platformsPtBR,
+  platformPage: {
+    navLabel: "Pier por sistema",
+    linkTo: "Pier para {os}",
+    stageLabel: "Qual barra mostrar",
+    withPier: "Pier",
+    others: { lead: "Outro sistema?", rest: "A mesma dock, as mesmas configurações." },
+    copy: "Copiar comando",
+    copied: "Copiado",
+  },
+  notFound: {
+    title: "Esta página saiu da dock.",
+    body: "O endereço não existe ou mudou.",
+    home: "Ir para a página inicial",
+  },
   download: {
     title: "Atraque seus apps.",
     subtitle: "Grátis para macOS, Windows e Linux. Leva um minuto para instalar.",
     tabsLabel: "Sistema operacional",
     downloadShort: "Baixar",
     alts: "Outros formatos",
+    howTo: "Como instalar no {os}",
     openSource: "Código aberto no",
     github: "GitHub",
     releaseNotes: "Notas de versão",
@@ -162,7 +231,11 @@ export const ptBR: Dictionary = {
       req: "macOS 12 ou mais recente",
     },
     win: { button: "Baixar para Windows", fileNote: "x64", req: "Windows 10 ou 11" },
-    linux: { button: "Baixar para Linux", fileNote: "x86_64", req: "GNOME 45 a 49" },
+    linux: {
+      button: "Baixar para Linux",
+      fileNote: "x86_64",
+      req: "GNOME 45 a 51 ou KDE Plasma 6",
+    },
   },
   demo: {
     dockLabel: "Dock de demonstração",

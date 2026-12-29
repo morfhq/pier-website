@@ -3,17 +3,12 @@ import type { Dictionary } from "@/lib/i18n";
 import { ClawdIcon, ClawdWalker } from "./Clawd";
 import { ContributionGrid } from "./ContributionGrid";
 import { apps } from "./DockDemo/data";
-import { AppleIcon, BatteryIcon, LinuxIcon, VolumeIcon, WifiIcon, WindowsIcon } from "./icons";
+import { BatteryIcon, VolumeIcon, WifiIcon } from "./icons";
 import { PokemonTile, PokemonWalker } from "./PokemonBuddy";
+import { SettingsTrip } from "./SettingsTrip";
 import { ShortcutsContent } from "./ShortcutsList";
 
 const cardBody = "relative m-0 text-[15px] leading-[1.55] text-fg-2";
-
-const platforms = [
-  { name: "macOS", icon: AppleIcon, delay: "delay-0" },
-  { name: "Windows", icon: WindowsIcon, delay: "delay-75" },
-  { name: "Linux", icon: LinuxIcon, delay: "delay-150" },
-];
 
 type FeatureCardProps = {
   id: string;
@@ -177,22 +172,7 @@ export function Features({ t }: { t: Dictionary["features"] }) {
             className="min-h-[280px] flex-[1_1_300px] reveal reveal-step-2"
           >
             <p className={cardBody}>{t.platforms.body}</p>
-            <ul className="relative m-0 mt-auto grid list-none grid-cols-3 gap-2 p-0">
-              {platforms.map((p) => (
-                <li
-                  key={p.name}
-                  className="flex flex-col items-center gap-2.5 rounded-xl border border-line-10 bg-white/5 px-2 py-4 text-[13px] font-medium transition-colors duration-300 group-hover:border-line-18 group-hover:bg-white/9"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`flex size-11 items-center justify-center rounded-[12px] bg-fg text-fg-inverse shadow-nav-cta transition-transform duration-300 ease-out group-hover:[transform:translateY(-3px)] ${p.delay}`}
-                  >
-                    <p.icon size={22} />
-                  </span>
-                  {p.name}
-                </li>
-              ))}
-            </ul>
+            <SettingsTrip />
           </FeatureCard>
         </div>
       </div>

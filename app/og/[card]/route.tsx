@@ -1,17 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { brand } from "@/lib/brand";
 import { contributionLevels } from "@/lib/contributions";
-import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
+import { getDictionary, type Locale } from "@/lib/i18n";
+import { allPages, ogCard, pageOs, type PageId } from "@/lib/pages";
 
 const size = { width: 1200, height: 630 };
-
-// Uma imagem por idioma, com o alt traduzido; o id fixo dá uma URL estável ao JSON-LD.
-export function generateImageMetadata({ params }: { params: { lang: string } }) {
-  const lang: Locale = isLocale(params.lang) ? params.lang : "en";
-  return [{ id: "card", alt: getDictionary(lang).meta.ogAlt, size, contentType: "image/png" }];
-}
 
 const fontDir = join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans");
 
@@ -27,24 +23,46 @@ function Mark({ size: s }: { size: number }) {
   );
 }
 
-const [bold, medium] = await Promise.all([
-  readFile(join(fontDir, "Geist-Bold.ttf")),
-  readFile(join(fontDir, "Geist-Medium.ttf")),
-]);
 const cells = contributionLevels(49);
 
-const iconDir = join(process.cwd(), "assets/apps");
-const appIcons = await Promise.all(
-  ["vscode", "spotify", "terminal", "brave"].map(async (name) => {
-    const data = await readFile(join(iconDir, `${name}.svg`));
-    return `data:image/svg+xml;base64,${data.toString("base64")}`;
-  }),
-);
+// Lidos só ao gerar uma imagem que existe: um endereço errado responde 404 sem tocar no disco.
+async function loadAssets() {
+  const iconDir = join(process.cwd(), "assets/apps");
+  const [bold, medium, ...appIcons] = await Promise.all([
+    readFile(join(fontDir, "Geist-Bold.ttf")),
+    readFile(join(fontDir, "Geist-Medium.ttf")),
+    ...["vscode", "spotify", "terminal", "brave"].map(async (name) => {
+      const data = await readFile(join(iconDir, `${name}.svg`));
+      return `data:image/svg+xml;base64,${data.toString("base64")}`;
+    }),
+  ]);
+  return { bold, medium, appIcons };
+}
 
-export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
-  const { lang } = await params;
-  const t = getDictionary(isLocale(lang) ? lang : "en");
-  return new ImageResponse(
+// Todas as imagens saem prontas do build. Na Vercel, gerá-las sob demanda respondia 500.
+export function generateStaticParams() {
+  return allPages.map(({ locale, page }) => ({ card: ogCard(locale, page) }));
+}
+
+export async function GET(_: Request, { params }: { params: Promise<{ card: string }> }) {
+  const { card } = await params;
+  const match = allPages.find(({ locale, page }) => ogCard(locale, page) === card);
+  if (!match) return new Response("Not found", { status: 404 });
+  return new Response(await renderCard(match), { headers: { "content-type": "image/png" } });
+}
+
+// O cache é o que deixa a rota estática: ler arquivos fora dele a tornaria dinâmica.
+async function renderCard(match: { locale: Locale; page: PageId }) {
+  "use cache";
+  cacheLife("max");
+
+  const t = getDictionary(match.locale);
+  const lines =
+    match.page === "home"
+      ? [t.hero.titleTop, t.hero.titleBottom]
+      : [t.platforms[pageOs[match.page]].title];
+  const { bold, medium, appIcons } = await loadAssets();
+  const image = new ImageResponse(
     <div
       style={{
         width: "100%",
@@ -76,8 +94,19 @@ export default async function OpengraphImage({ params }: { params: Promise<{ lan
           lineHeight: 1,
         }}
       >
-        <span>{t.hero.titleTop}</span>
-        <span>{t.hero.titleBottom}</span>
+        {lines.map((line) => (
+          <span
+            key={line}
+            style={{
+              maxWidth: 1000,
+              textWrap: "balance",
+              textAlign: "center",
+              justifyContent: "center",
+            }}
+          >
+            {line}
+          </span>
+        ))}
       </div>
       <span style={{ marginTop: 26, fontSize: 26, fontWeight: 500, color: brand.fg2 }}>
         {t.og.tagline}
@@ -160,4 +189,5 @@ export default async function OpengraphImage({ params }: { params: Promise<{ lan
       ],
     },
   );
+  return image.arrayBuffer();
 }

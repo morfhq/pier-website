@@ -23,4 +23,10 @@ export const links = {
   releases: `${repoUrl}/releases`,
   latestRelease: `${repoUrl}/releases/latest`,
   issues: `${repoUrl}/issues/new`,
+  guide: `${repoUrl}/blob/main/docs/guide.md`,
+} as const;
+
+export const license = {
+  id: "GPL-3.0-or-later",
+  url: "https://spdx.org/licenses/GPL-3.0-or-later.html",
 } as const;

@@ -1,16 +1,22 @@
 import { notFound } from "next/navigation";
 import { Download } from "@/components/Download";
+import { Faq } from "@/components/Faq";
 import { Features } from "@/components/Features";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
+import { Manifesto } from "@/components/Manifesto";
 import { OSProvider } from "@/components/OSProvider";
+import { SkipLink } from "@/components/SkipLink";
+import { SystemsSection } from "@/components/SystemsSection";
 import { WidgetsGallery } from "@/components/WidgetsGallery";
 import { getDownloads } from "@/lib/downloads";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { getLatestVersion } from "@/lib/release";
-import { buildJsonLd } from "@/lib/seo";
+import { buildJsonLd, pageMetadata } from "@/lib/seo";
+
+export const generateMetadata = pageMetadata("home");
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -20,23 +26,26 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <a
-        href="#content"
-        className="sr-only z-50 rounded-md bg-fg px-4 py-2 text-sm font-semibold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        {t.skip}
-      </a>
+      <SkipLink label={t.skip} />
       <OSProvider downloads={getDownloads(t.downloads, version)}>
-        <Header t={t.nav} locale={lang} />
+        <Header t={t.nav} notes={t.systems.notes} locale={lang} page="home" />
         <main id="content" className="overflow-x-clip">
           <Hero t={t.hero} demo={t.demo} />
+          <Manifesto text={t.manifesto} />
           <Features t={t.features} />
           <WidgetsGallery t={t.widgets} demo={t.demo} />
-          <Download t={t.download} />
+          <SystemsSection t={t} locale={lang} />
+          <Faq
+            title={t.faq.title}
+            items={t.faq.items}
+            linkTo={t.platformPage.linkTo}
+            locale={lang}
+          />
+          <Download t={t.download} locale={lang} />
         </main>
       </OSProvider>
-      <Footer t={t.footer} />
-      <JsonLd data={buildJsonLd(t, lang, version)} />
+      <Footer t={t.footer} platform={t.platformPage} locale={lang} />
+      <JsonLd data={buildJsonLd({ t, locale: lang, version, page: "home" })} />
     </>
   );
 }
