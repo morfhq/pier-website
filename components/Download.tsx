@@ -1,4 +1,4 @@
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
 import { links } from "@/lib/site";
 import { DownloadPanel } from "./DownloadPanel";
 import { AppIcon } from "./Logo";
@@ -6,7 +6,7 @@ import { AppIcon } from "./Logo";
 const footLink =
   "text-fg-link underline decoration-white/25 underline-offset-[3px] hover:decoration-fg-link";
 
-export function Download({ t }: { t: Dictionary["download"] }) {
+export function Download({ t, locale }: { t: Dictionary["download"]; locale: Locale }) {
   return (
     <section
       id="download"
@@ -35,7 +35,7 @@ export function Download({ t }: { t: Dictionary["download"] }) {
           </p>
         </div>
 
-        <DownloadPanel t={t} />
+        <DownloadPanel t={t} locale={locale} />
 
         <p className="m-0 reveal-slide text-[13px] text-fg-faint">
           {t.openSource}{" "}

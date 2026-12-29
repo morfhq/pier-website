@@ -1,15 +1,16 @@
 "use client";
 
 import { useRef } from "react";
-import type { Dictionary } from "@/lib/i18n";
+import { fill, type Dictionary, type Locale } from "@/lib/i18n";
 import { osList, type OS } from "@/lib/os";
-import { DownloadIcon } from "./icons";
+import { osPage, pagePath } from "@/lib/pages";
+import { ArrowIcon, DownloadIcon } from "./icons";
 import { useOS } from "./OSProvider";
 
 const tabId = (os: OS) => `download-tab-${os}`;
 const panelId = "download-panel";
 
-export function DownloadPanel({ t }: { t: Dictionary["download"] }) {
+export function DownloadPanel({ t, locale }: { t: Dictionary["download"]; locale: Locale }) {
   const { os, setOs, downloads } = useOS();
   const tabs = useRef<Partial<Record<OS, HTMLButtonElement | null>>>({});
   const d = downloads[os];
@@ -103,6 +104,17 @@ export function DownloadPanel({ t }: { t: Dictionary["download"] }) {
             </li>
           ))}
         </ul>
+
+        <a
+          href={`${pagePath(locale, osPage[os])}#install`}
+          className="group -mx-6 mt-1 -mb-6 flex items-center justify-between border-t border-line-8 px-6 py-4 text-sm font-medium text-fg-2 transition-colors hover:text-fg"
+        >
+          {fill(t.howTo, { os: d.label })}
+          <ArrowIcon
+            size={16}
+            className="text-fg-4 transition-[translate,color] duration-300 ease-out group-hover:translate-x-1 group-hover:text-coral"
+          />
+        </a>
       </article>
     </div>
   );

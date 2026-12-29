@@ -1,7 +1,7 @@
 "use client";
 
 import type { Dictionary } from "@/lib/i18n";
-import { osList } from "@/lib/os";
+import { osList, type OS } from "@/lib/os";
 import { CheckIcon, DownloadIcon, LinkIcon } from "./icons";
 import { introOrder } from "./intro";
 import { useOS } from "./OSProvider";
@@ -12,8 +12,15 @@ const ctaButton =
 const meta =
   "intro-rise m-0 flex min-h-5 flex-wrap justify-center gap-1.5 self-stretch text-[13px] text-fg-faint";
 
-export function HeroCta({ t }: { t: Dictionary["hero"] }) {
-  const { os, isMobile, setOs, downloads } = useOS();
+type HeroCtaProps = {
+  t: Dictionary["hero"];
+  /** Fixa o sistema, sem oferecer os outros: usado na página de cada sistema. */
+  only?: OS;
+};
+
+export function HeroCta({ t, only }: HeroCtaProps) {
+  const { os: current, isMobile, setOs, downloads } = useOS();
+  const os = only ?? current;
   const { copied, copy } = useCopy();
   const others = osList.filter((o) => o !== os);
 
@@ -40,7 +47,7 @@ export function HeroCta({ t }: { t: Dictionary["hero"] }) {
         <p {...introOrder(3)} className="m-0 intro-rise text-[13px] text-balance text-fg-faint">
           <strong className="font-medium text-fg-link">{t.mobileTitle}</strong> · {t.mobileNote}
         </p>
-      ) : (
+      ) : only ? null : (
         <p {...introOrder(3)} className={meta}>
           {t.free} · {t.alsoFor}
           {others.map((o, i) => (

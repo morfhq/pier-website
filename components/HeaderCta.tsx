@@ -1,12 +1,9 @@
 "use client";
 
-import type { OS } from "@/lib/os";
-import { AppleIcon, LinuxIcon, WindowsIcon } from "./icons";
+import { osIcon } from "./icons";
 import { useOS } from "./OSProvider";
 
-const osIcon: Record<OS, typeof AppleIcon> = { mac: AppleIcon, win: WindowsIcon, linux: LinuxIcon };
-
-export function HeaderCta({ label }: { label: string }) {
+export function HeaderCta({ label, downloadHref }: { label: string; downloadHref: string }) {
   const { os, isMobile, downloads } = useOS();
   const OsIcon = osIcon[os];
 
@@ -14,7 +11,7 @@ export function HeaderCta({ label }: { label: string }) {
   // abaixo do sm, para a largura não mudar quando a hidratação descobre que é celular.
   return (
     <a
-      href={isMobile ? "#download" : downloads[os].url}
+      href={isMobile ? downloadHref : downloads[os].url}
       aria-label={isMobile ? undefined : downloads[os].button}
       className="flex h-9 items-center gap-2 rounded-[10px] bg-fg px-5 text-sm font-semibold text-fg-inverse shadow-nav-cta transition-opacity hover:opacity-90"
     >

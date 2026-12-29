@@ -57,9 +57,12 @@ Para mudar um nome de arquivo, edite `buildDownloads()`. Os textos (botões e re
 ```
 app/
   [lang]/
-    layout.tsx          layout raiz por idioma: <html lang>, fontes, metadata e viewport
+    layout.tsx          layout raiz por idioma: <html lang>, fontes e viewport
     page.tsx            a landing
-    opengraph-image.tsx imagem OG por idioma, gerada com next/og (twitter-image reexporta)
+    windows/ macos/ linux/  página de cada sistema (todas usam components/PlatformPage.tsx)
+  og/[card]/route.tsx   imagens de compartilhamento, uma por página e idioma, geradas no build
+  llms.txt/route.ts     resumo do Pier em Markdown para IAs (lib/llms.ts)
+  global-not-found.tsx  página 404
   apple-icon.tsx  icon.svg  favicon.ico  manifest.ts  sitemap.ts  robots.ts
   globals.css           tokens do @theme, vidro, temas dos widgets e animações de rolagem
 assets/apps/            ícones SVG dos apps da demo
@@ -68,9 +71,11 @@ components/             seções da página; DockDemo/ é a demo interativa
   WidgetsShowcase.tsx   filtros, animações e fileiras do mobile (cliente)
   widgets/              um arquivo por widget da dock, desenhado como na dock (Tile.tsx é o vidro)
 lib/
-  i18n/                 en.ts (define o tipo Dictionary), pt-BR.ts e index.ts (idiomas, rotas, fill)
+  i18n/                 en.ts (define o tipo Dictionary), pt-BR.ts e index.ts (idiomas, rotas, fill);
+                        platforms.*.ts têm os textos das páginas por sistema
   os.ts                 detectPlatform(): função pura que recebe UA e client hints
   downloads.ts          dados de download por sistema
+  pages.ts              registro das páginas: rotas, sitemap, hreflang e imagens saem daqui
   seo.ts                metadata, hreflang, viewport e JSON-LD
   site.ts               variáveis de ambiente, autores e links
 tests/                  Vitest
@@ -86,11 +91,20 @@ Para adicionar um idioma:
 
 1. Crie `lib/i18n/<idioma>.ts` com o tipo `Dictionary`.
 2. Adicione-o em `locales`, `localePath` e `localeInfo` (`lib/i18n/index.ts`).
-3. Inclua o hreflang em `languages` (`lib/seo.ts`).
+3. Inclua o hreflang em `languages` (`lib/seo.ts`) e o prefixo no rewrite de `next.config.ts`.
+
+### SEO e IAs
+
+- **Páginas:** para criar uma, inclua-a em `lib/pages.ts`. Sitemap, hreflang, canonical e imagem de compartilhamento vêm do registro.
+- **Fatos:** requisitos, limites e instruções vêm do [guia do app](https://github.com/pier-dock/pier-dock/blob/main/docs/guide.md). Quando ele mudar, atualize `lib/i18n/platforms.*.ts` e `faq` nos dicionários.
+- **FAQ:** a seção visível, o `FAQPage` do JSON-LD e o `llms.txt` usam o mesmo texto. Cada resposta deve fazer sentido sozinha, já na primeira frase. `pages` acrescenta links para as páginas de sistema.
+- **Robôs:** todos liberados, inclusive os de treino de IA (`app/robots.ts`).
+- **404:** o rewrite de `next.config.ts` manda endereços desconhecidos para `/en/...`, onde nenhuma rota casa. Sem ele, a Vercel respondia 500.
+- **Domínio:** `pier-dock.vercel.app` redireciona para `www.pierdock.dev`.
 
 ### Client Components
 
-Só estes rodam no navegador: `OSProvider`, `HeroCta`, `DownloadPanel`, `CopyButton`, `WidgetsShowcase` e `DockDemo/*`. A demo da dock fica num chunk separado (`next/dynamic`). O HTML dela já vem pronto do build, com o relógio em `--:--` até a hidratação.
+Só estes rodam no navegador: `CommandLine`, `StageAutoSwap`, `OSProvider`, `HeroCta`, `DownloadPanel`, `CopyButton`, `WidgetsShowcase` e `DockDemo/*`. A demo da dock fica num chunk separado (`next/dynamic`). O HTML dela já vem pronto do build, com o relógio em `--:--` até a hidratação.
 
 ### Animações
 

@@ -22,7 +22,7 @@ export function ShortcutsContent({ body, bodyClassName }: ShortcutsContentProps)
 
   return (
     <>
-      <p className={bodyClassName}>{fill(body, { keys: keys.words })}</p>
+      <p className={bodyClassName}>{fill(body, { keys: keys.keycaps })}</p>
       <ul className="relative m-0 mt-auto flex list-none flex-col gap-2 p-0">
         {shortcuts.map((s) => (
           <li key={s.key} className="flex items-center gap-2.5 text-sm">

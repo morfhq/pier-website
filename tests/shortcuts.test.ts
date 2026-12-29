@@ -7,9 +7,9 @@ describe("atalhos por sistema", () => {
     expect(Object.keys(shortcutKeys).sort()).toEqual([...osList].sort());
   });
 
-  it("usa Control e Option no Mac e Ctrl e Alt no resto", () => {
-    expect(shortcutKeys.mac.words).toBe("Control Option");
-    expect(shortcutKeys.win.words).toBe("Ctrl Alt");
-    expect(shortcutKeys.linux.words).toBe("Ctrl Alt");
+  it("usa os símbolos de Control e Option no Mac e Ctrl e Alt no resto", () => {
+    expect(shortcutKeys.mac.keycaps).toBe("⌃ ⌥");
+    expect(shortcutKeys.win.keycaps).toBe("Ctrl Alt");
+    expect(shortcutKeys.linux.keycaps).toBe("Ctrl Alt");
   });
 });

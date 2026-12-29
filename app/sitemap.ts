@@ -1,17 +1,14 @@
 import type { MetadataRoute } from "next";
-import { localePath, locales } from "@/lib/i18n";
+import { allPages, pagePath } from "@/lib/pages";
 import { absoluteUrl, languages } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const alternates = {
-    languages: Object.fromEntries(
-      Object.entries(languages).map(([lang, path]) => [lang, absoluteUrl(path)]),
-    ),
-  };
-  return locales.map((locale) => ({
-    url: absoluteUrl(localePath[locale]),
-    changeFrequency: "weekly",
-    priority: locale === "en" ? 1 : 0.9,
-    alternates,
+  return allPages.map(({ locale, page }) => ({
+    url: absoluteUrl(pagePath(locale, page)),
+    alternates: {
+      languages: Object.fromEntries(
+        Object.entries(languages(page)).map(([lang, path]) => [lang, absoluteUrl(path)]),
+      ),
+    },
   }));
 }

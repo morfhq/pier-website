@@ -1,3 +1,4 @@
+import type { OS } from "@/lib/os";
 import type { SVGProps } from "react";
 
 type IconProps = Omit<SVGProps<SVGSVGElement>, "children"> & { size?: number };
@@ -281,3 +282,28 @@ export function SkipForwardIcon({ size = 18, ...props }: IconProps) {
     </svg>
   );
 }
+
+export function ArrowIcon({ size = 18, className }: { size?: number; className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 18 18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M3 9h12M10 4l5 5-5 5" />
+    </svg>
+  );
+}
+
+export const osIcon: Record<OS, typeof AppleIcon> = {
+  mac: AppleIcon,
+  win: WindowsIcon,
+  linux: LinuxIcon,
+};

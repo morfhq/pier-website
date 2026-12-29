@@ -1,50 +1,66 @@
 import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
 import { brand } from "./brand";
-import { localePath, locales, type Dictionary, type Locale } from "./i18n";
-import { authors, githubRepo, links, siteUrl } from "./site";
+import { getDownloads } from "./downloads";
+import { getDictionary, isLocale, locales, type Dictionary, type Locale } from "./i18n";
+import { ogCard, pageOs, pagePath, type PageId } from "./pages";
+import { authors, license, links, siteUrl } from "./site";
 
-/** hreflang → caminho. O x-default aponta para o inglês, servido na raiz. */
-export const languages: Record<string, string> = {
-  en: localePath.en,
-  "pt-BR": localePath["pt-br"],
-  "x-default": localePath.en,
-};
+/** hreflang → caminho da mesma página em cada idioma. O x-default aponta para o inglês. */
+export const languages = (page: PageId): Record<string, string> => ({
+  en: pagePath("en", page),
+  "pt-BR": pagePath("pt-br", page),
+  "x-default": pagePath("en", page),
+});
 
 export const absoluteUrl = (path: string) => `${siteUrl}${path}`;
 
-/** URL da imagem gerada por `app/[lang]/opengraph-image.tsx` (id fixo em generateImageMetadata). */
-export const ogImagePath = (locale: Locale) => `/${locale}/opengraph-image/card`;
+/** URL da imagem gerada no build por `app/og/[card]/route.tsx`. */
+export const ogImagePath = (locale: Locale, page: PageId) => `/og/${ogCard(locale, page)}`;
 
-export function buildMetadata(t: Dictionary, locale: Locale): Metadata {
-  const path = localePath[locale];
+const pageMeta = (t: Dictionary, page: PageId) =>
+  page === "home" ? t.meta : t.platforms[pageOs[page]].meta;
+
+export function buildMetadata(t: Dictionary, locale: Locale, page: PageId): Metadata {
+  const path = pagePath(locale, page);
+  const { title, description, ogAlt } = pageMeta(t, page);
+  const image = { url: ogImagePath(locale, page), width: 1200, height: 630, alt: ogAlt };
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: t.meta.title, template: "%s · Pier" },
-    description: t.meta.description,
-    keywords: t.meta.keywords,
+    title,
+    description,
     authors: authors.map((a) => ({ name: a.name })),
     creator: authors.map((a) => a.name).join(", "),
     applicationName: "Pier",
     category: "technology",
-    alternates: { canonical: path, languages },
+    alternates: { canonical: path, languages: languages(page) },
     openGraph: {
       type: "website",
       url: path,
       siteName: "Pier",
       locale: t.ogLocale,
-      alternateLocale: locales
-        .filter((l) => l !== locale)
-        .map((l) => (l === "en" ? "en_US" : "pt_BR")),
-      title: t.meta.title,
-      description: t.meta.description,
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => getDictionary(l).ogLocale),
+      title,
+      description,
+      images: [image],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: t.meta.title,
-      description: t.meta.description,
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+    robots: {
+      index: true,
+      follow: true,
+      // Libera a imagem grande e o trecho completo nos resultados.
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     },
-    robots: { index: true, follow: true },
     formatDetection: { telephone: false },
+  };
+}
+
+/** `generateMetadata` de uma página: `export const generateMetadata = pageMetadata("linux")`. */
+export function pageMetadata(page: PageId) {
+  return async ({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> => {
+    const { lang } = await params;
+    if (!isLocale(lang)) notFound();
+    return buildMetadata(getDictionary(lang), lang, page);
   };
 }
 
@@ -55,29 +71,44 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export function buildJsonLd(t: Dictionary, locale: Locale, version: string) {
+type JsonLdInput = { t: Dictionary; locale: Locale; version: string; page: PageId };
+
+export function buildJsonLd({ t, locale, version, page }: JsonLdInput) {
   const org = `${siteUrl}/#organization`;
-  const page = absoluteUrl(localePath[locale]);
-  const image = absoluteUrl(ogImagePath(locale));
+  const website = `${siteUrl}/#website`;
+  const software = `${siteUrl}/#software`;
+  const url = absoluteUrl(pagePath(locale, page));
+  const { title, description } = pageMeta(t, page);
+  const downloads = getDownloads(t.downloads, version);
+  const platform = page === "home" ? null : downloads[pageOs[page]];
+  const faq = page === "home" ? t.faq.items : t.platforms[pageOs[page]].faq;
+
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "@id": `${siteUrl}/#software`,
+        "@id": software,
         name: "Pier",
-        description: t.meta.description,
-        url: page,
-        operatingSystem: "macOS, Windows, Linux",
+        description,
+        url,
+        operatingSystem: platform ? platform.label : "Windows, macOS, Linux",
         applicationCategory: "UtilitiesApplication",
         softwareVersion: version,
-        downloadUrl: links.latestRelease,
-        license: `https://github.com/${githubRepo}/blob/main/LICENSE`,
+        softwareRequirements: platform
+          ? platform.req
+          : Object.values(downloads)
+              .map((d) => d.req)
+              .join("; "),
+        downloadUrl: platform ? platform.url : links.latestRelease,
+        releaseNotes: links.latestRelease,
+        license: license.url,
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: 0, priceCurrency: t.currency },
-        screenshot: image,
-        image,
-        inLanguage: t.lang,
+        featureList: [...new Set(Object.values(t.widgets.names))],
+        screenshot: absoluteUrl("/dock-preview.png"),
+        image: absoluteUrl(ogImagePath(locale, page)),
+        sameAs: [links.repo],
         author: authors.map((a) => ({ "@type": "Person", name: a.name })),
         publisher: { "@id": org },
       },
@@ -86,17 +117,54 @@ export function buildJsonLd(t: Dictionary, locale: Locale, version: string) {
         "@id": org,
         name: "Pier",
         url: siteUrl,
-        logo: `${siteUrl}/icon.svg`,
+        logo: absoluteUrl("/apple-icon"),
         sameAs: [links.repo],
       },
       {
         "@type": "WebSite",
-        "@id": `${siteUrl}/#website`,
+        "@id": website,
         name: "Pier",
+        alternateName: ["Pier Dock", "pierdock.dev"],
         url: `${siteUrl}/`,
-        inLanguage: t.lang,
         publisher: { "@id": org },
       },
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        inLanguage: t.lang,
+        isPartOf: { "@id": website },
+        about: { "@id": software },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        inLanguage: t.lang,
+        mainEntity: faq.map(({ q, a }) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      ...(platform
+        ? [
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${url}#breadcrumb`,
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Pier",
+                  item: absoluteUrl(pagePath(locale, "home")),
+                },
+                { "@type": "ListItem", position: 2, name: platform.label, item: url },
+              ],
+            },
+          ]
+        : []),
     ],
   };
 }

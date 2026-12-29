@@ -1,11 +1,14 @@
+import { platformsEn } from "./platforms.en";
+import type { Lead, Question } from "./platforms";
+
 export const en = {
   lang: "en",
   ogLocale: "en_US",
   currency: "USD",
   meta: {
-    title: "Pier — the dock for macOS, Windows, and Linux",
+    title: "Pier: a free dock for Windows, macOS, and Linux",
     description:
-      "Pier is a free, open-source dock for macOS, Windows, and Linux with liquid glass, widgets, and a keyboard shortcut for every app.",
+      "Pier is a free, open-source dock that replaces the Windows taskbar, the macOS Dock, or the GNOME Dash with apps, widgets, and shortcuts.",
     keywords: [
       "dock",
       "Windows dock",
@@ -29,6 +32,7 @@ export const en = {
     home: "Pier, home",
     features: "Features",
     widgets: "Widgets",
+    systems: "Systems",
     download: "Download",
     github: "GitHub",
     githubLabel: "Pier's code on GitHub",
@@ -47,6 +51,8 @@ export const en = {
     mobileCopied: "Link copied",
     demoLabel: "Interactive demo of the Pier dock",
   },
+  manifesto:
+    "You look at the bar on the edge of your screen all day. Pier makes it worth looking at: your apps, the song that’s playing, the next meeting, the pull request waiting for you. Free and open source, on Windows, macOS, and Linux.",
   features: {
     eyebrow: "Features",
     title: "Everything you use all day, in one place.",
@@ -64,8 +70,8 @@ export const en = {
       body: "{keys} 1 to 9 opens or focuses the pinned app. If it's already in front, it minimizes.",
     },
     platforms: {
-      title: "One app, three systems",
-      body: "The same dock and the same settings on macOS, Windows, and Linux. Export them and take them to another machine.",
+      title: "Take your setup with you",
+      body: "Export your settings and import them on another computer, whether it runs macOS, Windows, or Linux.",
     },
     claude: {
       title: "Company for your dock",
@@ -141,12 +147,77 @@ export const en = {
     pomodoro: { phase: "Focus · 2 of 4" },
     weather: { condition: "Sunny", alert: "Rain at 4 PM" },
   },
+  systems: {
+    title: { lead: "Pick your system.", rest: "Pier takes the place of its bar." } as Lead,
+    notes: {
+      win: "Replaces the taskbar and keeps your tray icons.",
+      mac: "Hides the Dock and adds the widgets it never had.",
+      linux: "On GNOME and KDE Plasma, Wayland or X11.",
+    },
+  },
+  faq: {
+    title: { lead: "Questions.", rest: "Straight answers." } as Lead,
+    items: [
+      {
+        q: "What is Pier?",
+        a: "Pier is a free, open-source dock for Windows, macOS, and Linux. It keeps your apps, open windows, and widgets in a glass bar on any edge of the screen.",
+      },
+      {
+        q: "Is Pier free?",
+        a: "Yes. Pier is free to use and its code is open under the GPL-3.0-or-later license.",
+      },
+      {
+        q: "Which systems does Pier run on?",
+        a: "Windows 10 and 11 (x64), macOS 12 or later (Apple silicon and Intel), and x86_64 Linux with GNOME 45 to 51 or KDE Plasma 6.",
+        pages: ["windows", "macos", "linux"],
+      },
+      {
+        q: "Does Pier replace the taskbar or the Dock?",
+        a: "Yes, if you want it to. On first launch Pier asks whether it should replace the Windows taskbar, the macOS Dock, or the GNOME Dash. It brings the original back when it quits.",
+        pages: ["windows", "macos", "linux"],
+      },
+      {
+        q: "Which widgets does Pier have?",
+        a: "Media player, GitHub, weather, calendar, reminders, Pomodoro, system usage, network, volume, Bluetooth, battery, notifications, market prices, AI usage, Git, local ports, and GitHub Actions, among others.",
+      },
+      {
+        q: "Does Pier work with AI coding agents?",
+        a: "Yes. Pier shows sessions from Claude Code, Codex, opencode, and Gemini CLI, and one click takes you to the terminal or IDE that started each one.",
+      },
+      {
+        q: "What languages does Pier speak?",
+        a: "The app is available in English, Portuguese, and Turkish.",
+      },
+      {
+        q: "Why does my system warn me when I install Pier?",
+        a: "Because the Windows and macOS installers aren't code-signed yet. The page for each system shows how to allow the first launch.",
+        pages: ["windows", "macos"],
+        hash: "install",
+      },
+    ] as Question[],
+  },
+  platforms: platformsEn,
+  platformPage: {
+    navLabel: "Pier by system",
+    linkTo: "Pier for {os}",
+    stageLabel: "Which bar to show",
+    withPier: "Pier",
+    others: { lead: "Another system?", rest: "Same dock, same settings." } as Lead,
+    copy: "Copy command",
+    copied: "Copied",
+  },
+  notFound: {
+    title: "This page left the dock.",
+    body: "The address doesn't exist or has changed.",
+    home: "Go to the home page",
+  },
   download: {
     title: "Dock your apps.",
     subtitle: "Free for macOS, Windows, and Linux. Takes a minute to install.",
     tabsLabel: "Operating system",
     downloadShort: "Download",
     alts: "Other formats",
+    howTo: "How to install on {os}",
     openSource: "Open source on",
     github: "GitHub",
     releaseNotes: "Release notes",
@@ -160,7 +231,11 @@ export const en = {
       req: "macOS 12 or later",
     },
     win: { button: "Download for Windows", fileNote: "x64", req: "Windows 10 or 11" },
-    linux: { button: "Download for Linux", fileNote: "x86_64", req: "GNOME 45 to 49" },
+    linux: {
+      button: "Download for Linux",
+      fileNote: "x86_64",
+      req: "GNOME 45 to 51 or KDE Plasma 6",
+    },
   },
   demo: {
     dockLabel: "Demo dock",
