@@ -1,53 +1,24 @@
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { links } from "@/lib/site";
 import { DownloadPanel } from "./DownloadPanel";
-import { AppIcon } from "./Logo";
+import { LogoSpin } from "./LogoSpin";
+import { TwoTone } from "./TwoTone";
 
-const footLink =
-  "text-fg-link underline decoration-white/25 underline-offset-[3px] hover:decoration-fg-link";
-
-export function Download({ t, locale }: { t: Dictionary["download"]; locale: Locale }) {
+/** O fim da página: título, botão e o símbolo do Pier girando. */
+export function Download({ t, locale }: { t: Dictionary; locale: Locale }) {
   return (
     <section
       id="download"
       aria-labelledby="download-title"
-      className="relative overflow-clip border-t border-line-8 px-6 pt-[120px] pb-28"
+      className="relative flex flex-col items-center overflow-clip border-t border-line-8 px-6 pt-28 text-center lg:pt-36"
     >
-      <div className="relative mx-auto flex max-w-[1100px] flex-col items-center gap-14">
-        <div className="flex flex-col items-center gap-5 text-center">
-          <div className="relative mb-3 size-[104px]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-1/2 -mt-[150px] -ml-[180px] size-[360px] bloom rounded-full icon-glow"
-            />
-            <div className="relative dock-drop drop-shadow-[0_18px_30px_rgb(0_0_0/0.6)]">
-              <AppIcon size={104} />
-            </div>
-          </div>
-          <h2
-            id="download-title"
-            className="m-0 reveal-blur text-[clamp(36px,5vw,60px)] leading-[1.02] font-semibold tracking-[-0.045em] text-white reveal-step-1"
-          >
-            {t.title}
-          </h2>
-          <p className="m-0 reveal-blur text-[clamp(16px,1.6vw,18px)] text-fg-sub reveal-step-2">
-            {t.subtitle}
-          </p>
-        </div>
+      <TwoTone
+        id="download-title"
+        t={{ lead: t.download.title, rest: t.download.subtitle }}
+        className="reveal-blur"
+      />
+      <DownloadPanel t={t.download} hero={t.hero} locale={locale} />
 
-        <DownloadPanel t={t} locale={locale} />
-
-        <p className="m-0 reveal-slide text-[13px] text-fg-faint">
-          {t.openSource}{" "}
-          <a href={links.repo} target="_blank" rel="noopener" className={footLink}>
-            {t.github}
-          </a>{" "}
-          ·{" "}
-          <a href={links.latestRelease} target="_blank" rel="noopener" className={footLink}>
-            {t.releaseNotes}
-          </a>
-        </p>
-      </div>
+      <LogoSpin className="mt-4 mb-6 h-[clamp(260px,30vw,390px)] w-full max-w-[640px]" />
     </section>
   );
 }

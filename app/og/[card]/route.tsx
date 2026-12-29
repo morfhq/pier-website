@@ -3,17 +3,15 @@ import { join } from "node:path";
 import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { brand } from "@/lib/brand";
-import { contributionLevels } from "@/lib/contributions";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { allPages, ogCard, pageOs, type PageId } from "@/lib/pages";
 
 const size = { width: 1200, height: 630 };
 
-const fontDir = join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans");
-
-function Mark({ size: s }: { size: number }) {
+/** O LogoMark, recortado rente ao desenho. */
+function Mark() {
   return (
-    <svg width={s} height={s} viewBox="0 0 64 64">
+    <svg width={58} height={41} viewBox="6 15 52 37">
       <rect x="6" y="38" width="52" height="14" rx="7" fill={brand.fg} opacity="0.35" />
       <rect x="12" y="24" width="11" height="11" rx="3.5" fill={brand.fg} />
       <rect x="26.5" y="15" width="11" height="20" rx="3.5" fill={brand.coral} />
@@ -23,20 +21,13 @@ function Mark({ size: s }: { size: number }) {
   );
 }
 
-const cells = contributionLevels(49);
-
 // Lidos só ao gerar uma imagem que existe: um endereço errado responde 404 sem tocar no disco.
 async function loadAssets() {
-  const iconDir = join(process.cwd(), "assets/apps");
-  const [bold, medium, ...appIcons] = await Promise.all([
-    readFile(join(fontDir, "Geist-Bold.ttf")),
-    readFile(join(fontDir, "Geist-Medium.ttf")),
-    ...["vscode", "spotify", "terminal", "brave"].map(async (name) => {
-      const data = await readFile(join(iconDir, `${name}.svg`));
-      return `data:image/svg+xml;base64,${data.toString("base64")}`;
-    }),
+  const [font, wave] = await Promise.all([
+    readFile(join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf")),
+    readFile(join(process.cwd(), "assets/og/wave.png")),
   ]);
-  return { bold, medium, appIcons };
+  return { font, wave: `data:image/png;base64,${wave.toString("base64")}` };
 }
 
 // Todas as imagens saem prontas do build. Na Vercel, gerá-las sob demanda respondia 500.
@@ -57,137 +48,61 @@ async function renderCard(match: { locale: Locale; page: PageId }) {
   cacheLife("max");
 
   const t = getDictionary(match.locale);
-  const lines =
-    match.page === "home"
-      ? [t.hero.titleTop, t.hero.titleBottom]
-      : [t.platforms[pageOs[match.page]].title];
-  const { bold, medium, appIcons } = await loadAssets();
+  const home = match.page === "home";
+  const title = match.page === "home" ? t.hero.titleTop : t.platforms[pageOs[match.page]].title;
+  const { font, wave } = await loadAssets();
   const image = new ImageResponse(
     <div
       style={{
         width: "100%",
         height: "100%",
         display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
         position: "relative",
-        background: brand.page,
+        background: brand.ogPage,
         color: brand.fg,
         fontFamily: "Geist",
-        // O Satori não aplica filter: blur(); gradientes radiais fazem o papel do papel de parede.
-        backgroundImage: `radial-gradient(circle at 18% 78%, ${brand.wallRose} 0%, transparent 46%), radial-gradient(circle at 82% 88%, ${brand.wallBlue} 0%, transparent 50%), radial-gradient(circle at 50% 40%, ${brand.wallTeal}99 0%, transparent 38%)`,
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 64 }}>
-        <Mark size={44} />
-        <span style={{ fontSize: 36, fontWeight: 700, letterSpacing: "-0.04em" }}>pier</span>
-      </div>
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          marginTop: 40,
-          fontSize: 76,
-          fontWeight: 700,
-          letterSpacing: "-0.055em",
-          lineHeight: 1,
-        }}
-      >
-        {lines.map((line) => (
-          <span
-            key={line}
-            style={{
-              maxWidth: 1000,
-              textWrap: "balance",
-              textAlign: "center",
-              justifyContent: "center",
-            }}
-          >
-            {line}
-          </span>
-        ))}
-      </div>
-      <span style={{ marginTop: 26, fontSize: 26, fontWeight: 500, color: brand.fg2 }}>
-        {t.og.tagline}
-      </span>
-
+      <img
+        src={wave}
+        width={size.width}
+        height={size.height}
+        style={{ position: "absolute" }}
+        alt=""
+      />
       <div
         style={{
           position: "absolute",
-          bottom: 52,
+          top: 60,
+          left: 64,
           display: "flex",
           alignItems: "center",
-          gap: 10,
-          height: 96,
-          padding: "0 16px",
-          borderRadius: 30,
-          background: "rgba(28,28,34,0.55)",
-          border: "1.5px solid rgba(255,255,255,0.18)",
-          boxShadow: "inset 0 1.5px 0 rgba(255,255,255,0.22), 0 30px 60px rgba(0,0,0,0.5)",
+          gap: 16,
+          fontSize: 40,
+          lineHeight: 1,
+          letterSpacing: "-0.04em",
         }}
       >
-        {appIcons.map((src, i) => (
-          <div
-            key={i}
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 6,
-              padding: "0 2px",
-            }}
-          >
-            <img src={src} width={62} height={62} style={{ borderRadius: 15 }} alt="" />
-            <div
-              style={{
-                width: i === 3 ? 18 : 6,
-                height: 5,
-                borderRadius: 3,
-                background: i === 3 ? brand.coral : "rgba(255,255,255,0.55)",
-              }}
-            />
-          </div>
-        ))}
-        <div
-          style={{ width: 1.5, height: 44, margin: "0 8px", background: "rgba(255,255,255,0.16)" }}
-        />
-        <div style={{ display: "flex", flexDirection: "column", gap: 2, marginRight: 12 }}>
-          <span style={{ fontSize: 24, fontWeight: 700 }}>{t.demo.contribTotal}</span>
-          <span style={{ fontSize: 16, fontWeight: 500, color: brand.fg2 }}>
-            {t.demo.contribThisYear}
-          </span>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            flexWrap: "wrap",
-            height: 62,
-            width: 62,
-            gap: 2,
-          }}
-        >
-          {cells.map((level, i) => (
-            <div
-              key={i}
-              style={{ width: 7, height: 7, borderRadius: 2, background: brand.gh[level] }}
-            />
-          ))}
-        </div>
-        <div
-          style={{ width: 1.5, height: 44, margin: "0 8px", background: "rgba(255,255,255,0.16)" }}
-        />
-        <span style={{ fontSize: 26, fontWeight: 700, marginRight: 8 }}>16:00</span>
+        <Mark />
+        pier
       </div>
+      {/* A largura e o corpo mantêm a frase no escuro, sem encostar na onda. */}
+      <span
+        style={{
+          position: "absolute",
+          top: 176,
+          left: 62,
+          maxWidth: home ? 560 : 500,
+          fontSize: home ? 100 : 72,
+          lineHeight: home ? 1 : 1.04,
+          letterSpacing: "-0.055em",
+          textWrap: "balance",
+        }}
+      >
+        {title}
+      </span>
     </div>,
-    {
-      ...size,
-      fonts: [
-        { name: "Geist", data: bold, weight: 700, style: "normal" },
-        { name: "Geist", data: medium, weight: 500, style: "normal" },
-      ],
-    },
+    { ...size, fonts: [{ name: "Geist", data: font, weight: 600, style: "normal" }] },
   );
   return image.arrayBuffer();
 }

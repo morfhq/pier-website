@@ -66,6 +66,7 @@ app/
   apple-icon.tsx  icon.svg  favicon.ico  manifest.ts  sitemap.ts  robots.ts
   globals.css           tokens do @theme, vidro, temas dos widgets e animações de rolagem
 assets/apps/            ícones SVG dos apps da demo
+assets/og/              onda em pontos das imagens de compartilhamento
 components/             seções da página; DockDemo/ é a demo interativa
   WidgetsGallery.tsx    galeria de widgets (servidor): lista os tiles e agrupa por categoria
   WidgetsShowcase.tsx   filtros, animações e fileiras do mobile (cliente)
@@ -104,13 +105,17 @@ Para adicionar um idioma:
 
 ### Client Components
 
-Só estes rodam no navegador: `CommandLine`, `StageAutoSwap`, `OSProvider`, `HeroCta`, `DownloadPanel`, `CopyButton`, `WidgetsShowcase` e `DockDemo/*`. A demo da dock fica num chunk separado (`next/dynamic`). O HTML dela já vem pronto do build, com o relógio em `--:--` até a hidratação.
+Só estes rodam no navegador: `CommandLine`, `StageAutoSwap`, `OSProvider`, `HeroCta`, `DownloadPanel`, `LogoSpin`, `CopyButton`, `WidgetsShowcase` e `DockDemo/*`. A demo da dock fica num chunk separado (`next/dynamic`). O HTML dela já vem pronto do build, com o relógio em `--:--` até a hidratação.
 
 ### Animações
 
 As animações ao rolar usam CSS (`animation-timeline: view()`), sem JavaScript: os utilitários `reveal`, `reveal-step-N`, `stage-rise` e `drift` em `app/globals.css`. Em navegadores sem suporte e com `prefers-reduced-motion`, os elementos ficam no estado final, sem nada escondido.
 
 A galeria de widgets não usa `view()`: a entrada (uma vez, quando a seção aparece) e a reorganização ao filtrar usam a Web Animations API em `WidgetsShowcase.tsx`. Uma animação ligada à rolagem reiniciava quando um filtro devolvia itens do `display: none`.
+
+### Pontos (dither)
+
+O sol atrás das docks e os logos dos sistemas usam o mesmo efeito de pontos da logo do fim da página, mas parado: são os PNGs de `public/dither` (utilitários `dither-sun`, `dither-sun-small` e `dither-light`). Para mudar tamanho ou cor, edite `scripts/dither.mjs` e rode `node scripts/dither.mjs`. A logo que gira é desenhada em WebGL por `components/LogoSpin.tsx`.
 
 ### Intro
 

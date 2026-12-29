@@ -44,7 +44,11 @@ export default function GlobalNotFound() {
     >
       <body>
         <script dangerouslySetInnerHTML={{ __html: pickLanguage }} />
-        <main className="flex min-h-svh flex-col items-center justify-center overflow-clip px-6 py-16 text-center">
+        <main className="relative isolate flex min-h-svh flex-col items-center justify-center overflow-clip px-6 py-16 text-center">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-[-170px] -z-10 h-[320px] dither-sun"
+          />
           <div
             aria-hidden="true"
             className="flex h-20 items-center gap-2.5 rounded-3xl px-3 glass-dock max-sm:[zoom:0.85]"

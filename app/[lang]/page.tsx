@@ -41,7 +41,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             linkTo={t.platformPage.linkTo}
             locale={lang}
           />
-          <Download t={t.download} locale={lang} />
+          <Download t={t} locale={lang} />
         </main>
       </OSProvider>
       <Footer t={t.footer} platform={t.platformPage} locale={lang} />

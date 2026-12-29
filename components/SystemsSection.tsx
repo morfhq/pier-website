@@ -30,6 +30,7 @@ export function SystemsSection({ t, locale }: { t: Dictionary; locale: Locale })
                     aria-hidden="true"
                     className="relative block h-[230px] overflow-hidden rounded-[17px] stage-wall"
                   >
+                    <span className="absolute inset-0 dither-sun-small" />
                     <span className="absolute inset-x-0 bottom-0 block panel-native">
                       <NativeBar os={os} demo={t.demo} compact />
                     </span>
