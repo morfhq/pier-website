@@ -23,9 +23,6 @@ export const en = {
     ],
     ogAlt: "Pier: your dock, your way. On any system.",
   },
-  og: {
-    tagline: "Free for macOS, Windows, and Linux",
-  },
   skip: "Skip to content",
   nav: {
     label: "Main",
@@ -213,14 +210,9 @@ export const en = {
   },
   download: {
     title: "Dock your apps.",
-    subtitle: "Free for macOS, Windows, and Linux. Takes a minute to install.",
-    tabsLabel: "Operating system",
-    downloadShort: "Download",
+    subtitle: "Takes a minute to install.",
     alts: "Other formats",
     howTo: "How to install on {os}",
-    openSource: "Open source on",
-    github: "GitHub",
-    releaseNotes: "Release notes",
   },
   downloads: {
     allReleases: "All releases",

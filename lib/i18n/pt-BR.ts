@@ -23,9 +23,6 @@ export const ptBR: Dictionary = {
     ],
     ogAlt: "Pier: sua dock, do seu jeito. Em qualquer sistema.",
   },
-  og: {
-    tagline: "Gratuito para macOS, Windows e Linux",
-  },
   skip: "Pular para o conteúdo",
   nav: {
     label: "Principal",
@@ -213,14 +210,9 @@ export const ptBR: Dictionary = {
   },
   download: {
     title: "Atraque seus apps.",
-    subtitle: "Grátis para macOS, Windows e Linux. Leva um minuto para instalar.",
-    tabsLabel: "Sistema operacional",
-    downloadShort: "Baixar",
+    subtitle: "Leva um minuto para instalar.",
     alts: "Outros formatos",
     howTo: "Como instalar no {os}",
-    openSource: "Código aberto no",
-    github: "GitHub",
-    releaseNotes: "Notas de versão",
   },
   downloads: {
     allReleases: "Todas as versões",

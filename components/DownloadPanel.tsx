@@ -1,121 +1,48 @@
 "use client";
 
-import { useRef } from "react";
 import { fill, type Dictionary, type Locale } from "@/lib/i18n";
-import { osList, type OS } from "@/lib/os";
 import { osPage, pagePath } from "@/lib/pages";
-import { ArrowIcon, DownloadIcon } from "./icons";
+import { HeroCta } from "./HeroCta";
 import { useOS } from "./OSProvider";
 
-const tabId = (os: OS) => `download-tab-${os}`;
-const panelId = "download-panel";
+const link = "text-fg-3 transition-colors hover:text-fg";
 
-export function DownloadPanel({ t, locale }: { t: Dictionary["download"]; locale: Locale }) {
-  const { os, setOs, downloads } = useOS();
-  const tabs = useRef<Partial<Record<OS, HTMLButtonElement | null>>>({});
+type DownloadPanelProps = {
+  t: Dictionary["download"];
+  hero: Dictionary["hero"];
+  locale: Locale;
+};
+
+/** O botão do sistema detectado, o requisito e os outros caminhos, em três linhas curtas. */
+export function DownloadPanel({ t, hero, locale }: DownloadPanelProps) {
+  const { os, downloads } = useOS();
   const d = downloads[os];
 
-  function onKeyDown(e: React.KeyboardEvent) {
-    const i = osList.indexOf(os);
-    const next =
-      e.key === "ArrowRight"
-        ? osList[(i + 1) % osList.length]
-        : e.key === "ArrowLeft"
-          ? osList[(i - 1 + osList.length) % osList.length]
-          : e.key === "Home"
-            ? osList[0]
-            : e.key === "End"
-              ? osList[osList.length - 1]
-              : undefined;
-    if (!next) return;
-    e.preventDefault();
-    setOs(next);
-    tabs.current[next]?.focus();
-  }
-
   return (
-    <div className="flex w-full max-w-[640px] flex-col items-center gap-5">
-      <div
-        role="tablist"
-        aria-label={t.tabsLabel}
-        onKeyDown={onKeyDown}
-        className="flex reveal-blur rounded-md border border-line-8 bg-white/4 p-1 reveal-step-1"
+    <div className="relative mt-8 flex flex-col items-center [--intro-reveal:-450ms]">
+      <HeroCta t={hero} />
+      <p className="m-0 mt-8 font-mono text-xs text-fg-4">{d.req}</p>
+      <ul
+        aria-label={t.alts}
+        className="m-0 mt-3 flex list-none flex-wrap justify-center gap-y-2 divide-x divide-white/20 p-0 font-mono text-xs"
       >
-        {osList.map((o) => {
-          const selected = o === os;
-          return (
-            <button
-              key={o}
-              ref={(el) => {
-                tabs.current[o] = el;
-              }}
-              type="button"
-              role="tab"
-              id={tabId(o)}
-              aria-selected={selected}
-              aria-controls={panelId}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setOs(o)}
-              className={`rounded-[9px] px-[18px] py-2 text-sm font-medium transition-colors ${
-                selected ? "bg-white/14 text-fg" : "text-fg-3 hover:text-fg"
-              }`}
-            >
-              {downloads[o].label}
-            </button>
-          );
-        })}
-      </div>
-
-      <article
-        role="tabpanel"
-        id={panelId}
-        aria-labelledby={tabId(os)}
-        className="flex w-full min-w-0 reveal-slide flex-col gap-[18px] rounded-lg border border-coral/40 p-6 text-left download-card"
-      >
-        <div className="flex items-center gap-2.5">
-          <h3 className="m-0 text-lg font-semibold tracking-[-0.02em]">{d.label}</h3>
-          <a
-            href={d.url}
-            aria-label={d.button}
-            className="ml-auto flex h-[34px] items-center gap-1.5 rounded-[9px] bg-fg px-3 text-[13px] font-semibold text-fg-inverse transition-opacity hover:opacity-90"
-          >
-            <DownloadIcon size={13} />
-            {t.downloadShort}
+        <li className="px-3">
+          <a href={`${pagePath(locale, osPage[os])}#install`} className={link}>
+            {fill(t.howTo, { os: d.label })}
           </a>
-        </div>
-
-        <p className="m-0 flex flex-col gap-1 text-[13px]">
-          <span className="text-fg-2">
-            {d.file} · {d.fileNote}
-          </span>
-          <span className="text-fg-faint">{d.req}</span>
-        </p>
-
-        <ul aria-label={t.alts} className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-          {d.alts.map((a) => (
-            <li key={a.url}>
-              <a
-                href={a.url}
-                {...(a.newTab && { target: "_blank", rel: "noopener" })}
-                className="flex h-[26px] items-center rounded-[7px] border border-line-8 px-[9px] text-xs text-fg-3 transition-colors hover:text-fg"
-              >
-                {a.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <a
-          href={`${pagePath(locale, osPage[os])}#install`}
-          className="group -mx-6 mt-1 -mb-6 flex items-center justify-between border-t border-line-8 px-6 py-4 text-sm font-medium text-fg-2 transition-colors hover:text-fg"
-        >
-          {fill(t.howTo, { os: d.label })}
-          <ArrowIcon
-            size={16}
-            className="text-fg-4 transition-[translate,color] duration-300 ease-out group-hover:translate-x-1 group-hover:text-coral"
-          />
-        </a>
-      </article>
+        </li>
+        {d.alts.map((a) => (
+          <li key={a.url} className="px-3">
+            <a
+              href={a.url}
+              {...(a.newTab && { target: "_blank", rel: "noopener" })}
+              className={link}
+            >
+              {a.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

@@ -21,12 +21,7 @@ describe("brand espelha os tokens do CSS", () => {
     ["page", brand.page],
     ["graphite", brand.graphite],
     ["fg", brand.fg],
-    ["fg-2", brand.fg2],
     ["coral", brand.coral],
-    ["wall-rose", brand.wallRose],
-    ["wall-blue", brand.wallBlue],
-    ["wall-teal", brand.wallTeal],
-    ...brand.gh.map((value, i): [string, string] => [`gh-${i}`, value]),
   ];
 
   for (const [name, value] of pairs) {

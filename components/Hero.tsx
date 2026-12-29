@@ -30,7 +30,7 @@ export function Hero({ t, demo }: HeroProps) {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[560px] intro-late overflow-hidden"
       >
         <div className="absolute bottom-[-660px] left-1/2 -ml-[750px] h-[1040px] w-[1500px] sun-halo" />
-        <div className="absolute bottom-[-560px] left-1/2 -ml-[610px] h-[850px] w-[1220px] sun-core" />
+        <div className="absolute inset-0 dither-sun" />
         <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-page to-page/0" />
       </div>
       <div

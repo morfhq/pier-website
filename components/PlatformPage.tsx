@@ -9,7 +9,7 @@ import { Faq } from "./Faq";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { HeroCta } from "./HeroCta";
-import { ArrowIcon } from "./icons";
+import { ArrowIcon, osIcon, TuxIcon } from "./icons";
 import { JsonLd } from "./JsonLd";
 import { OSProvider } from "./OSProvider";
 import { PlatformStage } from "./PlatformStage";
@@ -127,17 +127,26 @@ export async function PlatformPage({ params, page }: PlatformPageProps) {
             <div className="mx-auto max-w-[1100px]">
               <TwoTone id="others-title" t={t.platformPage.others} />
               <ul className="m-0 mt-10 grid list-none gap-4 p-0 sm:grid-cols-2">
-                {others.map((p) => (
-                  <li key={p}>
-                    <a
-                      href={pagePath(lang, p)}
-                      className="group flex items-center justify-between rounded-lg border border-line-10 px-6 py-7 text-xl font-semibold tracking-[-0.02em] transition-colors hover:border-line-18 hover:bg-surface"
-                    >
-                      {fill(t.platformPage.linkTo, { os: downloads[pageOs[p]].label })}
-                      <ArrowIcon className="text-fg-4 transition-[translate,color] duration-300 ease-out group-hover:translate-x-1 group-hover:text-coral" />
-                    </a>
-                  </li>
-                ))}
+                {others.map((p) => {
+                  const Icon = p === "linux" ? TuxIcon : osIcon[pageOs[p]];
+                  return (
+                    <li key={p}>
+                      <a
+                        href={pagePath(lang, p)}
+                        className="group relative flex h-44 items-end gap-3 overflow-hidden rounded-3xl border border-line-10 p-6 text-xl font-semibold tracking-[-0.02em] transition-colors hover:border-line-18 hover:bg-surface"
+                      >
+                        <Icon
+                          size={200}
+                          className={`absolute -top-3 right-2 text-fg-3 transition-colors duration-300 dither-light group-hover:text-coral ${p === "linux" ? "max-sm:-right-10" : "max-sm:-right-24"}`}
+                        />
+                        <span className="relative">
+                          {fill(t.platformPage.linkTo, { os: downloads[pageOs[p]].label })}
+                        </span>
+                        <ArrowIcon className="relative text-fg transition-[translate,color] duration-300 ease-out group-hover:translate-x-1 group-hover:text-coral" />
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </nav>

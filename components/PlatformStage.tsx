@@ -41,6 +41,7 @@ export function PlatformStage({ os, t }: PlatformStageProps) {
       >
         <div className="absolute inset-x-0 -top-10 bottom-0 rounded-3xl border border-line-14 bg-page p-2">
           <div className="relative h-full overflow-hidden rounded-[17px] border border-line-8 stage-wall">
+            <div className="absolute inset-0 dither-sun" />
             <StageAutoSwap />
             <div className="absolute inset-x-0 bottom-0 bar-native">
               <NativeBar os={os} demo={t.demo} />
