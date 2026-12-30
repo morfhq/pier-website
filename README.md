@@ -100,6 +100,8 @@ Para adicionar um idioma:
 - **Imagens de compartilhamento:** o desenho fica em `lib/ogImage.tsx` e os PNGs em `public/og`. Ao mudar o desenho, um título ou criar uma página, rode `pnpm og` e aumente a versão em `ogImagePath` (`lib/seo.ts`). Um teste falha se os PNGs ficarem desatualizados.
 - **Fatos:** requisitos, limites e instruções vêm do [guia do app](https://github.com/pier-dock/pier-dock/blob/main/docs/guide.md). Quando ele mudar, atualize `lib/i18n/platforms.*.ts` e `faq` nos dicionários.
 - **FAQ:** a seção visível, o `FAQPage` do JSON-LD e o `llms.txt` usam o mesmo texto. Cada resposta deve fazer sentido sozinha, já na primeira frase. `pages` acrescenta links para as páginas de sistema.
+- **Datas:** ao mudar o texto de uma página, atualize `lastModified` em `lib/pages.ts`. A data vai para o sitemap e, no push para a `main`, a workflow `IndexNow` espera o deploy e avisa o Bing e outros buscadores (o Google não usa IndexNow). A chave é pública: fica em `scripts/indexnow.mjs` e em `public/<chave>.txt`.
+- **Nome:** o produto se chama Pier. "Pier Dock" aparece nos títulos da home e de `/windows` porque é assim que as pessoas procuram.
 - **Robôs:** todos liberados, inclusive os de treino de IA (`app/robots.ts`).
 - **404:** o rewrite de `next.config.ts` manda endereços desconhecidos para `/en/...`, onde nenhuma rota casa. Sem ele, a Vercel respondia 500.
 - **Domínio:** `pier-dock.vercel.app` redireciona para `www.pierdock.dev`.

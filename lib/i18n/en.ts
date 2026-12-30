@@ -6,7 +6,7 @@ export const en = {
   ogLocale: "en_US",
   currency: "USD",
   meta: {
-    title: "Pier: a free dock for Windows, macOS, and Linux",
+    title: "Pier Dock: a free dock for Windows, macOS, and Linux",
     description:
       "Pier is a free, open-source dock that replaces the Windows taskbar, the macOS Dock, or the GNOME Dash with apps, widgets, and shortcuts.",
     keywords: [
@@ -157,7 +157,7 @@ export const en = {
     items: [
       {
         q: "What is Pier?",
-        a: "Pier is a free, open-source dock for Windows, macOS, and Linux. It keeps your apps, open windows, and widgets in a glass bar on any edge of the screen.",
+        a: "Pier, or Pier Dock, is a free, open-source dock for Windows, macOS, and Linux. It keeps your apps, open windows, and widgets in a glass bar on any edge of the screen.",
       },
       {
         q: "Is Pier free?",
@@ -190,6 +190,10 @@ export const en = {
         a: "Because the Windows and macOS installers aren't code-signed yet. The page for each system shows how to allow the first launch.",
         pages: ["windows", "macos"],
         hash: "install",
+      },
+      {
+        q: "Is Pier the same app as pierdock.app?",
+        a: "No, they are separate projects. This Pier is free and open source, and it runs on Windows, macOS, and Linux. Its official site is pierdock.dev and its code is at github.com/pier-dock/pier-dock.",
       },
     ] as Question[],
   },

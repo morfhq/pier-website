@@ -6,7 +6,7 @@ export const ptBR: Dictionary = {
   ogLocale: "pt_BR",
   currency: "BRL",
   meta: {
-    title: "Pier: dock gratuita para Windows, macOS e Linux",
+    title: "Pier Dock: dock gratuita para Windows, macOS e Linux",
     description:
       "Pier é uma dock gratuita e de código aberto que substitui a barra de tarefas do Windows, o Dock do macOS ou o Dash do GNOME, com apps e widgets.",
     keywords: [
@@ -157,7 +157,7 @@ export const ptBR: Dictionary = {
     items: [
       {
         q: "O que é o Pier?",
-        a: "Pier é uma dock gratuita e de código aberto para Windows, macOS e Linux. Ela reúne seus apps, janelas abertas e widgets numa barra de vidro, em qualquer borda da tela.",
+        a: "Pier, ou Pier Dock, é uma dock gratuita e de código aberto para Windows, macOS e Linux. Ela reúne seus apps, janelas abertas e widgets numa barra de vidro, em qualquer borda da tela.",
       },
       {
         q: "O Pier é gratuito?",
@@ -190,6 +190,10 @@ export const ptBR: Dictionary = {
         a: "Porque os instaladores para Windows e macOS ainda não têm assinatura de código. A página de cada sistema mostra como liberar a primeira abertura.",
         pages: ["windows", "macos"],
         hash: "install",
+      },
+      {
+        q: "O Pier é o mesmo app que o pierdock.app?",
+        a: "Não, são projetos diferentes. Este Pier é gratuito, de código aberto e funciona no Windows, macOS e Linux. O site oficial é pierdock.dev e o código fica em github.com/pier-dock/pier-dock.",
       },
     ],
   },

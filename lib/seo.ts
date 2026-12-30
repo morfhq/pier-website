@@ -93,6 +93,7 @@ export function buildJsonLd({ t, locale, version, page }: JsonLdInput) {
         "@type": "SoftwareApplication",
         "@id": software,
         name: "Pier",
+        alternateName: "Pier Dock",
         description,
         url,
         operatingSystem: platform ? platform.label : "Windows, macOS, Linux",

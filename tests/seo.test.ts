@@ -1,10 +1,12 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import robots, { aiCrawlers } from "@/app/robots";
 import sitemap from "@/app/sitemap";
-import { getDictionary } from "@/lib/i18n";
+import { getDictionary, locales } from "@/lib/i18n";
 import { buildLlmsTxt } from "@/lib/llms";
-import { allPages, pageOs, pagePath, platformPages } from "@/lib/pages";
+import { allPages, lastModified, pageOs, pagePath, platformPages } from "@/lib/pages";
 import { absoluteUrl, buildJsonLd, buildMetadata, languages, ogImagePath } from "@/lib/seo";
+import { indexNowKey } from "@/scripts/indexnow.mjs";
 
 const version = "1.4.0";
 type Node = { "@type": string } & Record<string, unknown>;
@@ -77,6 +79,23 @@ it("o sitemap lista todas as páginas nos dois idiomas", () => {
   const urls = sitemap().map((entry) => entry.url);
   expect(urls).toHaveLength(8);
   expect(urls).toContain(absoluteUrl("/pt-br/windows"));
+});
+
+it("o sitemap informa a data da última mudança de cada página", () => {
+  for (const [i, { page }] of allPages.entries()) {
+    expect(sitemap()[i]?.lastModified).toBe(lastModified[page]);
+    expect(lastModified[page]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  }
+});
+
+it.each(["home", "windows"] as const)("a página %s traz o nome Pier Dock no título", (page) => {
+  for (const locale of locales) {
+    expect(buildMetadata(getDictionary(locale), locale, page).title).toContain("Pier Dock");
+  }
+});
+
+it("a chave do IndexNow está publicada na raiz", () => {
+  expect(readFileSync(`public/${indexNowKey}.txt`, "utf8").trim()).toBe(indexNowKey);
 });
 
 it("o robots.txt não bloqueia ninguém e cita os robôs de IA", () => {
