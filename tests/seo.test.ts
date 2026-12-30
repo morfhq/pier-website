@@ -88,9 +88,31 @@ it("o sitemap informa a data da última mudança de cada página", () => {
   }
 });
 
-it.each(["home", "windows"] as const)("a página %s traz o nome Pier Dock no título", (page) => {
-  for (const locale of locales) {
-    expect(buildMetadata(getDictionary(locale), locale, page).title).toContain("Pier Dock");
+it.each(allPages)("$page em $locale traz o nome Pier Dock no título", ({ locale, page }) => {
+  expect(buildMetadata(getDictionary(locale), locale, page).title).toContain("Pier Dock");
+});
+
+it.each([
+  ["windows", "Windows"],
+  ["macos", "Mac"],
+  ["linux", "Linux"],
+] as const)('a página %s diz "dock for %s" no título e no H1', (page, system) => {
+  for (const [locale, phrase] of [
+    ["en", `dock for ${system}`],
+    ["pt-br", `dock para ${system}`],
+  ] as const) {
+    const { meta, title } = getDictionary(locale).platforms[pageOs[page]];
+    expect(meta.title.toLowerCase()).toContain(phrase.toLowerCase());
+    expect(title.toLowerCase()).toContain(phrase.toLowerCase());
+  }
+});
+
+it("o nome do site é Pier Dock no JSON-LD e no Open Graph", () => {
+  for (const { locale, page } of allPages) {
+    const t = getDictionary(locale);
+    const graph = buildJsonLd({ t, locale, version, page })["@graph"] as Node[];
+    expect(graph.find((n) => n["@type"] === "WebSite")?.name).toBe("Pier Dock");
+    expect(buildMetadata(t, locale, page).openGraph?.siteName).toBe("Pier Dock");
   }
 });
 

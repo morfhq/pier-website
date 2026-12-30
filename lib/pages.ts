@@ -13,8 +13,8 @@ export type PlatformPageId = Exclude<PageId, "home">;
 export const lastModified: Record<PageId, string> = {
   home: "2026-12-30",
   windows: "2026-12-30",
-  macos: "2026-12-29",
-  linux: "2026-12-29",
+  macos: "2026-12-30",
+  linux: "2026-12-30",
 };
 
 export const platformPages: readonly PlatformPageId[] = ["windows", "macos", "linux"];
