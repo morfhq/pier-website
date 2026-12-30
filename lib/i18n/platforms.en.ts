@@ -3,14 +3,14 @@ import type { Platforms } from "./platforms";
 export const platformsEn: Platforms = {
   win: {
     meta: {
-      title: "Pier: a free dock for Windows 11 and Windows 10",
+      title: "Pier Dock for Windows 11 and 10: free taskbar replacement",
       description:
         "Replace the Windows taskbar with a free, open-source dock: pinned apps, widgets, tray, and Ctrl+Alt+1–9 shortcuts. For Windows 10 and 11.",
       ogAlt: "Pier for Windows: a dock where the taskbar was.",
     },
     title: "A dock where the taskbar was.",
     subtitle:
-      "Pier is a free, open-source dock for Windows 10 and 11. It takes over from the taskbar and adds widgets, profiles, and a shortcut for every app.",
+      "Pier Dock is a free, open-source dock for Windows 10 and 11. It takes over from the taskbar and adds widgets, profiles, and a shortcut for every app.",
     nativeBar: "Taskbar",
     stageCaption:
       "Pier hides the taskbar while it runs and brings it back when you quit. You choose on first launch.",

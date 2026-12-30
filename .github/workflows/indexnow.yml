@@ -1,0 +1,23 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    # As datas de `lastModified` moram aqui: sem data nova, não há o que avisar.
+    paths: [lib/pages.ts]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Tell search engines what changed
+        run: node scripts/indexnow.mjs

@@ -6,6 +6,17 @@ export const pages = ["home", "windows", "macos", "linux"] as const;
 export type PageId = (typeof pages)[number];
 export type PlatformPageId = Exclude<PageId, "home">;
 
+/**
+ * Dia da última mudança de conteúdo de cada página, para o sitemap. Atualize ao mudar o texto dela:
+ * é o que faz a workflow `IndexNow` avisar os buscadores.
+ */
+export const lastModified: Record<PageId, string> = {
+  home: "2026-12-30",
+  windows: "2026-12-30",
+  macos: "2026-12-29",
+  linux: "2026-12-29",
+};
+
 export const platformPages: readonly PlatformPageId[] = ["windows", "macos", "linux"];
 
 export const pageOs: Record<PlatformPageId, OS> = { windows: "win", macos: "mac", linux: "linux" };

@@ -3,14 +3,14 @@ import type { Platforms } from "./platforms";
 export const platformsPtBR: Platforms = {
   win: {
     meta: {
-      title: "Pier: dock gratuita para Windows 11 e Windows 10",
+      title: "Pier Dock para Windows 11 e 10: troque a barra de tarefas",
       description:
         "Troque a barra de tarefas do Windows por uma dock gratuita e de código aberto, com widgets, bandeja e atalhos Ctrl+Alt+1 a 9. Windows 10 e 11.",
       ogAlt: "Pier para Windows: uma dock no lugar da barra de tarefas.",
     },
     title: "Uma dock no lugar da barra de tarefas.",
     subtitle:
-      "Pier é uma dock gratuita e de código aberto para Windows 10 e 11. Ela assume o lugar da barra de tarefas, com widgets, perfis e um atalho para cada app.",
+      "Pier Dock é uma dock gratuita e de código aberto para Windows 10 e 11. Ela assume o lugar da barra de tarefas, com widgets, perfis e um atalho para cada app.",
     nativeBar: "Barra de tarefas",
     stageCaption:
       "O Pier esconde a barra de tarefas enquanto está aberto e a devolve quando você sai. Você escolhe na primeira abertura.",
