@@ -101,14 +101,14 @@ Para adicionar um idioma:
 - **Fatos:** requisitos, limites e instruções vêm do [guia do app](https://github.com/pier-dock/pier-dock/blob/main/docs/guide.md). Quando ele mudar, atualize `lib/i18n/platforms.*.ts` e `faq` nos dicionários.
 - **FAQ:** a seção visível, o `FAQPage` do JSON-LD e o `llms.txt` usam o mesmo texto. Cada resposta deve fazer sentido sozinha, já na primeira frase. `pages` acrescenta links para as páginas de sistema.
 - **Datas:** ao mudar o texto de uma página, atualize `lastModified` em `lib/pages.ts`. A data vai para o sitemap e, no push para a `main`, a workflow `IndexNow` espera o deploy e avisa o Bing e outros buscadores (o Google não usa IndexNow). A chave é pública: fica em `scripts/indexnow.mjs` e em `public/<chave>.txt`.
-- **Nome:** o produto se chama Pier. "Pier Dock" aparece nos títulos da home e de `/windows` porque é assim que as pessoas procuram.
+- **Nome:** o produto se chama Pier. "Pier Dock" aparece nos títulos de todas as páginas e no nome do site (`WebSite` do JSON-LD e `og:site_name`) porque é assim que as pessoas procuram. As páginas de sistema dizem "dock for Windows", "Mac" ou "Linux" no título e no H1.
 - **Robôs:** todos liberados, inclusive os de treino de IA (`app/robots.ts`).
 - **404:** o rewrite de `next.config.ts` manda endereços desconhecidos para `/en/...`, onde nenhuma rota casa. Sem ele, a Vercel respondia 500.
 - **Domínio:** `pier-dock.vercel.app` redireciona para `www.pierdock.dev`.
 
 ### Client Components
 
-Só estes rodam no navegador: `CommandLine`, `StageAutoSwap`, `OSProvider`, `HeroCta`, `DownloadPanel`, `LogoSpin`, `CopyButton`, `WidgetsShowcase` e `DockDemo/*`. A demo da dock fica num chunk separado (`next/dynamic`). O HTML dela já vem pronto do build, com o relógio em `--:--` até a hidratação.
+O layout inclui o `Analytics` da Vercel (`@vercel/analytics`), que conta as visitas; ele precisa estar ligado na aba Analytics do projeto. Do nosso código, só estes rodam no navegador: `CommandLine`, `StageAutoSwap`, `OSProvider`, `HeroCta`, `DownloadPanel`, `LogoSpin`, `CopyButton`, `WidgetsShowcase` e `DockDemo/*`. A demo da dock fica num chunk separado (`next/dynamic`). O HTML dela já vem pronto do build, com o relógio em `--:--` até a hidratação.
 
 ### Animações
 
