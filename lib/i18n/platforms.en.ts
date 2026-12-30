@@ -8,7 +8,7 @@ export const platformsEn: Platforms = {
         "Replace the Windows taskbar with a free, open-source dock: pinned apps, widgets, tray, and Ctrl+Alt+1–9 shortcuts. For Windows 10 and 11.",
       ogAlt: "Pier for Windows: a dock where the taskbar was.",
     },
-    title: "A dock where the taskbar was.",
+    title: "A dock for Windows, where the taskbar was.",
     subtitle:
       "Pier Dock is a free, open-source dock for Windows 10 and 11. It takes over from the taskbar and adds widgets, profiles, and a shortcut for every app.",
     nativeBar: "Taskbar",
@@ -69,6 +69,10 @@ export const platformsEn: Platforms = {
     ],
     faq: [
       {
+        q: "Can I get a Mac-style dock on Windows?",
+        a: "Yes. Pier puts a dock on any edge of the screen in Windows 10 and 11, with your apps, open windows, and widgets. It can replace the taskbar or sit alongside it.",
+      },
+      {
         q: "Does Pier work on Windows 11?",
         a: "Yes. Pier supports Windows 11 and Windows 10 on x64 computers.",
       },
@@ -88,14 +92,14 @@ export const platformsEn: Platforms = {
   },
   mac: {
     meta: {
-      title: "Pier: a free Dock alternative for macOS with widgets",
+      title: "Pier Dock for Mac: a free alternative to the macOS Dock",
       description:
         "A free, open-source Dock alternative for macOS 12 or later: widgets, profiles, and ⌃ ⌥ 1–9 shortcuts. Apple silicon and Intel.",
       ogAlt: "Pier for macOS: the Dock, with room for more.",
     },
-    title: "The Dock, with room for more.",
+    title: "A dock for Mac, with room for more.",
     subtitle:
-      "Pier is a free, open-source alternative to the macOS Dock. It keeps your apps where you expect them and adds widgets, profiles, and app shortcuts.",
+      "Pier Dock is a free, open-source alternative to the macOS Dock. It keeps your apps where you expect them and adds widgets, profiles, and app shortcuts.",
     nativeBar: "Dock",
     stageCaption:
       "macOS doesn't let apps remove the Dock. Pier keeps it hidden while it runs and restores your settings when you quit.",
@@ -175,14 +179,14 @@ export const platformsEn: Platforms = {
   },
   linux: {
     meta: {
-      title: "Pier: a free dock for Linux, on GNOME and KDE Plasma",
+      title: "Pier Dock for Linux: a free dock for GNOME and KDE",
       description:
         "A free, open-source dock for Linux with widgets and app shortcuts. Works on GNOME 45 to 51 and KDE Plasma 6, on Wayland and X11.",
       ogAlt: "Pier for Linux: one dock for GNOME and Plasma.",
     },
-    title: "One dock for GNOME and Plasma.",
+    title: "A dock for Linux, on GNOME and Plasma.",
     subtitle:
-      "Pier is a free, open-source dock for Linux. It runs on GNOME 45 to 51 and KDE Plasma 6, on Wayland and X11, and installs with one command.",
+      "Pier Dock is a free, open-source dock for Linux. It runs on GNOME 45 to 51 and KDE Plasma 6, on Wayland and X11, and installs with one command.",
     nativeBar: "Dash",
     stageCaption:
       "On GNOME, the Pier extension hides the Dash and draws the glass behind the dock. The Dash comes back when you quit.",

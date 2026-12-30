@@ -200,7 +200,7 @@ export const ptBR: Dictionary = {
   platforms: platformsPtBR,
   platformPage: {
     navLabel: "Pier por sistema",
-    linkTo: "Pier para {os}",
+    linkTo: "Pier Dock para {os}",
     stageLabel: "Qual barra mostrar",
     withPier: "Pier",
     others: { lead: "Outro sistema?", rest: "A mesma dock, as mesmas configurações." },

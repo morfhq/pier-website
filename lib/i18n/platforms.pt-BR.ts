@@ -8,7 +8,7 @@ export const platformsPtBR: Platforms = {
         "Troque a barra de tarefas do Windows por uma dock gratuita e de código aberto, com widgets, bandeja e atalhos Ctrl+Alt+1 a 9. Windows 10 e 11.",
       ogAlt: "Pier para Windows: uma dock no lugar da barra de tarefas.",
     },
-    title: "Uma dock no lugar da barra de tarefas.",
+    title: "Uma dock para Windows, no lugar da barra de tarefas.",
     subtitle:
       "Pier Dock é uma dock gratuita e de código aberto para Windows 10 e 11. Ela assume o lugar da barra de tarefas, com widgets, perfis e um atalho para cada app.",
     nativeBar: "Barra de tarefas",
@@ -69,6 +69,10 @@ export const platformsPtBR: Platforms = {
     ],
     faq: [
       {
+        q: "Dá para ter uma dock estilo Mac no Windows?",
+        a: "Sim. O Pier coloca uma dock em qualquer borda da tela no Windows 10 e 11, com seus apps, janelas abertas e widgets. Ela pode substituir a barra de tarefas ou ficar junto com ela.",
+      },
+      {
         q: "O Pier funciona no Windows 11?",
         a: "Sim. O Pier funciona no Windows 11 e no Windows 10, em computadores x64.",
       },
@@ -88,14 +92,14 @@ export const platformsPtBR: Platforms = {
   },
   mac: {
     meta: {
-      title: "Pier: alternativa gratuita ao Dock do macOS",
+      title: "Pier Dock para Mac: alternativa gratuita ao Dock do macOS",
       description:
         "Uma alternativa gratuita e de código aberto ao Dock do macOS, com widgets, perfis e atalhos ⌃ ⌥ 1 a 9. Apple Silicon e Intel.",
       ogAlt: "Pier para macOS: o Dock, com espaço para mais.",
     },
-    title: "O Dock, com espaço para mais.",
+    title: "Uma dock para Mac, com espaço para mais.",
     subtitle:
-      "Pier é uma alternativa gratuita e de código aberto ao Dock do macOS. Seus apps ficam onde você espera, agora com widgets, perfis e atalhos.",
+      "Pier Dock é uma alternativa gratuita e de código aberto ao Dock do macOS. Seus apps ficam onde você espera, agora com widgets, perfis e atalhos.",
     nativeBar: "Dock",
     stageCaption:
       "O macOS não deixa remover o Dock. O Pier o mantém escondido enquanto está aberto e devolve suas preferências quando você sai.",
@@ -175,14 +179,14 @@ export const platformsPtBR: Platforms = {
   },
   linux: {
     meta: {
-      title: "Pier: dock gratuita para Linux, no GNOME e no KDE",
+      title: "Pier Dock para Linux: dock gratuita para GNOME e KDE",
       description:
         "Dock gratuita e de código aberto para Linux, com widgets e atalhos para cada app. Funciona no GNOME 45 a 51 e no KDE Plasma 6, em Wayland e X11.",
       ogAlt: "Pier para Linux: uma dock para GNOME e Plasma.",
     },
-    title: "Uma dock para GNOME e Plasma.",
+    title: "Uma dock para Linux, no GNOME e no Plasma.",
     subtitle:
-      "Pier é uma dock gratuita e de código aberto para Linux. Roda no GNOME 45 a 51 e no KDE Plasma 6, em Wayland e X11, e se instala com um comando.",
+      "Pier Dock é uma dock gratuita e de código aberto para Linux. Roda no GNOME 45 a 51 e no KDE Plasma 6, em Wayland e X11, e se instala com um comando.",
     nativeBar: "Dash",
     stageCaption:
       "No GNOME, a extensão do Pier esconde o Dash e desenha o vidro atrás da dock. O Dash volta quando você sai.",

@@ -200,7 +200,7 @@ export const en = {
   platforms: platformsEn,
   platformPage: {
     navLabel: "Pier by system",
-    linkTo: "Pier for {os}",
+    linkTo: "Pier Dock for {os}",
     stageLabel: "Which bar to show",
     withPier: "Pier",
     others: { lead: "Another system?", rest: "Same dock, same settings." } as Lead,

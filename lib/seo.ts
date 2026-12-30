@@ -19,7 +19,7 @@ export const absoluteUrl = (path: string) => `${siteUrl}${path}`;
  * URL da imagem em public/og, desenhada por `lib/ogImage.tsx` (`pnpm og`). Aumente a versão ao mudar o desenho:
  * WhatsApp, Discord e outros guardam a imagem antiga pela URL.
  */
-export const ogImagePath = (locale: Locale, page: PageId) => `/og/${ogCard(locale, page)}?v=3`;
+export const ogImagePath = (locale: Locale, page: PageId) => `/og/${ogCard(locale, page)}?v=4`;
 
 const pageMeta = (t: Dictionary, page: PageId) =>
   page === "home" ? t.meta : t.platforms[pageOs[page]].meta;
@@ -40,7 +40,7 @@ export function buildMetadata(t: Dictionary, locale: Locale, page: PageId): Meta
     openGraph: {
       type: "website",
       url: path,
-      siteName: "Pier",
+      siteName: "Pier Dock",
       locale: t.ogLocale,
       alternateLocale: locales.filter((l) => l !== locale).map((l) => getDictionary(l).ogLocale),
       title,
@@ -127,8 +127,9 @@ export function buildJsonLd({ t, locale, version, page }: JsonLdInput) {
       {
         "@type": "WebSite",
         "@id": website,
-        name: "Pier",
-        alternateName: ["Pier Dock", "pierdock.dev"],
+        // O Google usa este nome acima do título no resultado; só "Pier" é genérico demais.
+        name: "Pier Dock",
+        alternateName: ["Pier", "pierdock.dev"],
         url: `${siteUrl}/`,
         publisher: { "@id": org },
       },
