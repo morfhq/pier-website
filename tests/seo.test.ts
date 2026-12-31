@@ -148,6 +148,8 @@ it("o llms.txt traz a versão, a licença, a FAQ e o link de cada sistema", () =
   expect(text).toContain("GPL-3.0-or-later");
   for (const page of platformPages) expect(text).toContain(absoluteUrl(pagePath("en", page)));
   for (const { q } of getDictionary("en").faq.items) expect(text).toContain(q);
+  // Todo link tem endereço completo; nenhuma chave de `lib/legalLinks.ts` sobra no texto.
+  for (const [, url] of text.matchAll(/\]\(([^)]*)\)/g)) expect(url).toMatch(/^https?:\/\//);
 });
 
 describe("política de assinatura", () => {

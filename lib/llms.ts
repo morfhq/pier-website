@@ -1,5 +1,6 @@
 import { getDownloads } from "./downloads";
 import { getDictionary } from "./i18n";
+import { resolveLinks } from "./legalLinks";
 import { osList } from "./os";
 import { osPage, pagePath, platformPages, pageOs } from "./pages";
 import { absoluteUrl } from "./seo";
@@ -18,7 +19,7 @@ export function buildLlmsTxt(version: string) {
       copy.subtitle,
       copy.changes.map((c) => `- ${c.lead} ${c.rest}`).join("\n"),
       "Requirements and limits:",
-      copy.facts.map((f) => `- ${f.term}: ${f.detail}`).join("\n"),
+      copy.facts.map((f) => `- ${f.term}: ${resolveLinks(f.detail, "en")}`).join("\n"),
       "Install:",
       copy.steps
         .map((s, i) => `${i + 1}. ${s.title}. ${s.body}${s.code ? ` \`${s.code}\`` : ""}`)

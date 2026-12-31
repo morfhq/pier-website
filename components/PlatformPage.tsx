@@ -11,6 +11,7 @@ import { Header } from "./Header";
 import { HeroCta } from "./HeroCta";
 import { ArrowIcon, osIcon, TuxIcon } from "./icons";
 import { JsonLd } from "./JsonLd";
+import { Linked } from "./Linked";
 import { OSProvider } from "./OSProvider";
 import { PlatformStage } from "./PlatformStage";
 import { SkipLink } from "./SkipLink";
@@ -115,7 +116,9 @@ export async function PlatformPage({ params, page }: PlatformPageProps) {
                   className="grid gap-1 border-t border-line-8 py-5 text-[15px] leading-[1.6] row-light sm:grid-cols-[180px_1fr] sm:gap-6"
                 >
                   <dt className="font-medium">{fact.term}</dt>
-                  <dd className="m-0 min-w-0 wrap-anywhere text-fg-3">{fact.detail}</dd>
+                  <dd className="m-0 min-w-0 wrap-anywhere text-fg-3">
+                    <Linked text={fact.detail} locale={lang} />
+                  </dd>
                 </div>
               ))}
             </dl>

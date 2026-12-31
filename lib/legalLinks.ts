@@ -1,8 +1,8 @@
 import type { Locale } from "./i18n";
 import { pagePath } from "./pages";
-import { license, links } from "./site";
+import { license, links, siteUrl } from "./site";
 
-/** Destinos dos links `[texto](chave)` nos textos de `lib/i18n/legal.*.ts`. */
+/** Destinos dos links `[texto](chave)` nos textos de `lib/i18n/legal.*.ts` e nos requisitos de `lib/i18n/platforms.*.ts`. */
 export const legalLinks = (locale: Locale) => ({
   signpathIo: "https://signpath.io",
   signpathFoundation: "https://signpath.org",
@@ -19,3 +19,12 @@ export const legalLinks = (locale: Locale) => ({
 });
 
 export type LegalLink = keyof ReturnType<typeof legalLinks>;
+
+/** Troca as chaves dos links `[texto](chave)` pelos endereços, para textos em Markdown. */
+export function resolveLinks(text: string, locale: Locale) {
+  const targets = legalLinks(locale);
+  return text.replace(
+    /\]\((\w+)\)/g,
+    (_, key: LegalLink) => `](${new URL(targets[key], siteUrl).href})`,
+  );
+}
