@@ -4,7 +4,10 @@ import { fill, localeInfo, type Dictionary, type Locale } from "@/lib/i18n";
 import { links } from "@/lib/site";
 import { introOrder } from "./intro";
 
-/** Quantas vezes o Pier foi baixado (o número sobe em Motion.tsx) e quem deu estrela no GitHub. */
+/**
+ * Quantas vezes o Pier foi baixado (o número sobe em Motion.tsx) e quem deu estrela no GitHub. Em
+ * telas baixas a linha cai sobre os pontos do sol: a sombra a mantém legível, e abaixo de 600px ela sai.
+ */
 export async function Community({ t, locale }: { t: Dictionary["community"]; locale: Locale }) {
   const { downloads, stars, people } = await getCommunity();
   const lang = localeInfo[locale].htmlLang;
@@ -13,7 +16,7 @@ export async function Community({ t, locale }: { t: Dictionary["community"]; loc
   return (
     <div
       {...introOrder(4)}
-      className="mt-3 flex intro-rise flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px] text-fg-3"
+      className="mt-3 flex intro-rise flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px] text-fg-2 [text-shadow:0_0_4px_var(--color-page),0_0_8px_var(--color-page),0_0_14px_var(--color-page)] [@media(max-height:600px)]:hidden"
     >
       <p className="m-0">
         <span className="sr-only">{fill(t.downloads, { n: total })}</span>
