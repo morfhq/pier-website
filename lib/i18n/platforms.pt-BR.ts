@@ -57,7 +57,8 @@ export const platformsPtBR: Platforms = {
       { term: "Sistema", detail: "Windows 10 ou Windows 11, x64" },
       {
         term: "Assinatura",
-        detail: "Ainda não há. O SmartScreen mostra um aviso na primeira abertura.",
+        detail:
+          "Ainda não tem, então o SmartScreen mostra um aviso na primeira abertura. Estamos pedindo a assinatura gratuita da [SignPath.io](signpathIo), com certificado da [SignPath Foundation](signpathFoundation). Veja a [política de assinatura de código](signing).",
       },
       {
         term: "Atualizações",

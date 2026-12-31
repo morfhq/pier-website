@@ -57,7 +57,8 @@ export const platformsEn: Platforms = {
       { term: "System", detail: "Windows 10 or Windows 11, x64" },
       {
         term: "Code signing",
-        detail: "Not signed yet. SmartScreen shows a warning on first launch.",
+        detail:
+          "Not signed yet, so SmartScreen shows a warning on first launch. We are applying for free code signing by [SignPath.io](signpathIo), with a certificate from [SignPath Foundation](signpathFoundation). See the [code signing policy](signing).",
       },
       {
         term: "Updates",
