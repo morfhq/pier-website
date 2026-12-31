@@ -23,11 +23,11 @@ function FeatureCard({ id, title, className, clip = true, children }: FeatureCar
   const titleId = `feature-${id}`;
   return (
     <article
-      className={`group relative flex flex-col gap-3 ${clip ? "overflow-hidden" : ""} rounded-xl border border-line-8 bg-surface p-8 transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:[transform:translateY(-4px)] hover:border-line-16 hover:bg-surface-hover hover:shadow-card-hover ${className}`}
+      className={`group spot-card relative flex flex-col gap-3 ${clip ? "overflow-hidden" : ""} rounded-xl border border-line-8 bg-surface p-8 transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:[transform:translateY(-4px)] hover:border-line-16 hover:bg-surface-hover hover:shadow-card-hover ${className}`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(70%_60%_at_50%_0%,var(--color-line-10),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(340px_circle_at_var(--px,50%)_var(--py,0%),var(--color-line-10),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
       <h3 id={titleId} className="relative m-0 text-[22px] font-semibold tracking-[-0.02em]">
         {title}

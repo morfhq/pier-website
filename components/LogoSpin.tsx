@@ -9,6 +9,8 @@ const DOT = 2;
 const TURN = 16;
 /** Ângulo inicial, que também é a pose parada com prefers-reduced-motion. */
 const START = -0.5;
+/** Inclinação de frente, em radianos. */
+const TILT = 0.2;
 
 const vertexShader = `
 attribute vec2 aPos;
@@ -20,6 +22,7 @@ const fragmentShader = `
 precision highp float;
 uniform vec2 uSize;
 uniform float uAngle;
+uniform float uTilt;
 
 const vec3 PAPER = vec3(0.925, 0.925, 0.933);
 const vec3 CORAL = vec3(1.0, 0.388, 0.388);
@@ -69,7 +72,7 @@ void main() {
   float threshold = bayer4(floor(px));
 
   float c = cos(uAngle), s = sin(uAngle);
-  float ct = cos(0.2), st = sin(0.2);
+  float ct = cos(uTilt), st = sin(uTilt);
   mat3 tilt = mat3(1.0, 0.0, 0.0, 0.0, ct, -st, 0.0, st, ct);
   mat3 spin = mat3(c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c);
   mat3 view = spin * tilt;
@@ -148,21 +151,32 @@ export function LogoSpin({ className = "" }: { className?: string }) {
     gl.useProgram(program);
     const uSize = gl.getUniformLocation(program, "uSize");
     const uAngle = gl.getUniformLocation(program, "uAngle");
+    const uTilt = gl.getUniformLocation(program, "uTilt");
 
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     let angle = START;
     let last = 0;
     let frame = 0;
     let visible = false;
+    // O mouse vira o símbolo para o lado dele, e a rolagem dá um empurrão no giro.
+    const lean = { x: 0, y: 0, toX: 0, toY: 0 };
+    let push = 0;
+    let scrolled = window.scrollY;
 
     const draw = () => {
       gl.uniform2f(uSize, canvas.width, canvas.height);
-      gl.uniform1f(uAngle, still.matches ? START : angle);
+      gl.uniform1f(uAngle, still.matches ? START : angle + lean.x);
+      gl.uniform1f(uTilt, still.matches ? TILT : TILT + lean.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     const tick = (now: number) => {
       // O limite evita um salto depois de a aba ficar em segundo plano.
-      angle += (Math.min(now - last, 50) / 1000 / TURN) * Math.PI * 2;
+      const seconds = Math.min(now - last, 50) / 1000;
+      const ease = 1 - Math.exp(-seconds * 5);
+      lean.x += (lean.toX - lean.x) * ease;
+      lean.y += (lean.toY - lean.y) * ease;
+      push *= Math.exp(-seconds * 2.5);
+      angle += (seconds / TURN) * Math.PI * 2 + push * seconds;
       last = now;
       draw();
       frame = requestAnimationFrame(tick);
@@ -186,12 +200,28 @@ export function LogoSpin({ className = "" }: { className?: string }) {
       visible = entry?.isIntersecting ?? false;
       update();
     });
+    const point = (event: PointerEvent) => {
+      if (!visible || event.pointerType === "touch") return;
+      const box = canvas.getBoundingClientRect();
+      const clamp = (n: number) => Math.min(Math.max(n, -1), 1);
+      lean.toX = clamp((event.clientX - box.left - box.width / 2) / (innerWidth / 2)) * -0.7;
+      lean.toY = clamp((event.clientY - box.top - box.height / 2) / (innerHeight / 2)) * 0.35;
+    };
+    const nudge = () => {
+      const by = window.scrollY - scrolled;
+      scrolled = window.scrollY;
+      if (visible) push = Math.min(Math.max(push + by * 0.01, -5), 5);
+    };
+    window.addEventListener("pointermove", point, { passive: true });
+    window.addEventListener("scroll", nudge, { passive: true });
     resize.observe(canvas);
     intersection.observe(canvas);
     still.addEventListener("change", update);
 
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", point);
+      window.removeEventListener("scroll", nudge);
       resize.disconnect();
       intersection.disconnect();
       still.removeEventListener("change", update);

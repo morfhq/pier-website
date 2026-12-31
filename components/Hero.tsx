@@ -4,6 +4,7 @@ import { DockStage } from "./DockDemo/DockStage";
 import { HeroCta } from "./HeroCta";
 import { introOrder } from "./intro";
 import { IntroScript } from "./IntroScript";
+import { SunDots } from "./SunDots";
 
 type HeroProps = { t: Dictionary["hero"]; demo: Dictionary["demo"] };
 
@@ -29,8 +30,10 @@ export function Hero({ t, demo }: HeroProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[560px] intro-late overflow-hidden"
       >
-        <div className="absolute bottom-[-660px] left-1/2 -ml-[750px] h-[1040px] w-[1500px] sun-halo" />
-        <div className="absolute inset-0 dither-sun" />
+        <div id="hero-sun" className="absolute inset-0">
+          <div className="absolute bottom-[-660px] left-1/2 -ml-[750px] h-[1040px] w-[1500px] sun-halo" />
+          <SunDots />
+        </div>
         <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-page to-page/0" />
       </div>
       <div

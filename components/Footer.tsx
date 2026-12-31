@@ -1,6 +1,8 @@
 import { fill, type Dictionary, type Locale } from "@/lib/i18n";
 import { legalPages, pagePath, platformPages, systemName } from "@/lib/pages";
 import { license, links } from "@/lib/site";
+import { FooterMark } from "./FooterMark";
+import { Motion } from "./Motion";
 
 type FooterProps = {
   t: Dictionary["footer"];
@@ -10,23 +12,6 @@ type FooterProps = {
 };
 
 type FooterLink = { label: string; href: string };
-
-/** O símbolo e o nome, enormes e numa cor só, cortados pelo fim da página. */
-function FooterMark() {
-  return (
-    <div aria-hidden="true" className="footer-mark mx-auto max-w-[1112px] text-fg-4 select-none">
-      <div className="flex h-[31cqw] items-start justify-between overflow-hidden">
-        <svg viewBox="6 15 52 37" fill="currentColor" className="mt-[5.5cqw] w-[31cqw]">
-          <rect x="6" y="38" width="52" height="14" rx="7" opacity="0.5" />
-          <rect x="12" y="24" width="11" height="11" rx="3.5" />
-          <rect x="26.5" y="15" width="11" height="20" rx="3.5" />
-          <rect x="41" y="24" width="11" height="11" rx="3.5" />
-        </svg>
-        <span className="text-[36cqw] leading-[0.95] font-bold tracking-[-0.04em]">pier</span>
-      </div>
-    </div>
-  );
-}
 
 export function Footer({ t, platform, legal, locale }: FooterProps) {
   const home = pagePath(locale, "home");
@@ -101,6 +86,8 @@ export function Footer({ t, platform, legal, locale }: FooterProps) {
       <div className="mt-20">
         <FooterMark />
       </div>
+      {/* Aqui, e não no layout: o GSAP só pode mexer na página depois que ela hidratou. */}
+      <Motion />
     </footer>
   );
 }

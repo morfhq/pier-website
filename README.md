@@ -110,11 +110,13 @@ Para adicionar um idioma:
 
 ### Client Components
 
-O layout inclui o `Analytics` da Vercel (`@vercel/analytics`), que conta as visitas; ele precisa estar ligado na aba Analytics do projeto. Do nosso código, só estes rodam no navegador: `CommandLine`, `StageAutoSwap`, `OSProvider`, `HeroCta`, `DownloadPanel`, `LogoSpin`, `CopyButton`, `WidgetsShowcase` e `DockDemo/*`. A demo da dock fica num chunk separado (`next/dynamic`). O HTML dela já vem pronto do build, com o relógio em `--:--` até a hidratação.
+O layout inclui o `Analytics` da Vercel (`@vercel/analytics`), que conta as visitas; ele precisa estar ligado na aba Analytics do projeto. Do nosso código, só estes rodam no navegador: `CommandLine`, `StageAutoSwap`, `OSProvider`, `HeroCta`, `DownloadPanel`, `LogoSpin`, `CopyButton`, `WidgetsShowcase`, `Motion`, `FooterMark` e `DockDemo/*`. A demo da dock fica num chunk separado (`next/dynamic`). O HTML dela já vem pronto do build, com o relógio em `--:--` até a hidratação.
 
 ### Animações
 
-As animações ao rolar usam CSS (`animation-timeline: view()`), sem JavaScript: os utilitários `reveal`, `reveal-step-N`, `stage-rise` e `drift` em `app/globals.css`. Em navegadores sem suporte e com `prefers-reduced-motion`, os elementos ficam no estado final, sem nada escondido.
+As animações ao rolar usam o GSAP com ScrollTrigger (`components/Motion.tsx`). O CSS diz como cada elemento fica fora do lugar (`reveal`, `reveal-step-N`, `reveal-blur`, `row-light`, `word-light` e `rail-fill` em `app/globals.css`, todos em função de `--off`), e o GSAP leva `--off` de 1 a 0 conforme a página rola. Sem JavaScript e com `prefers-reduced-motion`, os elementos ficam no estado final, sem nada escondido. O GSAP é baixado depois da hidratação (`components/gsap.ts`). Os painéis de sistema da home, no toque, ainda usam `animation-timeline`.
+
+O mouse acende os pontos do sol (`SunDots`), vira a logo que gira (`LogoSpin`) e, no rodapé, troca o cinza da marca por coral em dither, com um rastro que apaga aos poucos (`FooterMark`). Os contornos da marca ficam em `components/footerMarkPaths.ts`, tirados da Geist Bold.
 
 A galeria de widgets não usa `view()`: a entrada (uma vez, quando a seção aparece) e a reorganização ao filtrar usam a Web Animations API em `WidgetsShowcase.tsx`. Uma animação ligada à rolagem reiniciava quando um filtro devolvia itens do `display: none`.
 
