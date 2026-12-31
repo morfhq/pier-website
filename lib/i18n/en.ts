@@ -155,7 +155,7 @@ export const en = {
   },
   reviews: {
     title: { lead: "People using Pier.", rest: "What they say about it." } as Lead,
-    source: "Comments left on LinkedIn, translated from Portuguese.",
+    source: "Comments left on LinkedIn, lightly edited and translated from Portuguese.",
   },
   community: {
     downloads: "{n} downloads",

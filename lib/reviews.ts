@@ -4,8 +4,8 @@ import type { Locale } from "./i18n";
 export type Review = { login: string; avatar: string; text: Record<Locale, string> };
 
 /**
- * Comentários de quem usa o Pier, deixados no LinkedIn. O português é o original, só sem o nome de
- * quem recebeu o comentário e com a pontuação ajustada; o inglês é tradução.
+ * Comentários de quem usa o Pier, deixados no LinkedIn. O português é o original com
+ * pequenas edições, sem mudar o que a pessoa disse; o inglês é tradução.
  */
 export const reviews: Review[] = [
   {
@@ -20,8 +20,8 @@ export const reviews: Review[] = [
     login: "LuanMarinoDev",
     avatar: avatarUrl(133615509),
     text: {
-      "pt-br": "Monstro demais! Tô usando a dock desde o começo e é muito bom, facilidade absurda!",
-      en: "Awesome! I've been using the dock since the beginning and it's really good, ridiculously easy!",
+      "pt-br": "Uso a dock desde o começo e ela é muito boa. A facilidade é absurda!",
+      en: "I've been using the dock since the beginning and it's really good. It's ridiculously easy!",
     },
   },
 ];
