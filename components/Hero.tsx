@@ -1,4 +1,5 @@
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
+import { Community } from "./Community";
 import { DockDemoLazy } from "./DockDemo/DockDemoLazy";
 import { DockStage } from "./DockDemo/DockStage";
 import { HeroCta } from "./HeroCta";
@@ -6,7 +7,12 @@ import { introOrder } from "./intro";
 import { IntroScript } from "./IntroScript";
 import { SunDots } from "./SunDots";
 
-type HeroProps = { t: Dictionary["hero"]; demo: Dictionary["demo"] };
+type HeroProps = {
+  t: Dictionary["hero"];
+  demo: Dictionary["demo"];
+  community: Dictionary["community"];
+  locale: Locale;
+};
 
 /*
  * A seção ocupa o resto da primeira tela (descontando os 72px do menu: 16 de margem + 56 da
@@ -14,7 +20,7 @@ type HeroProps = { t: Dictionary["hero"]; demo: Dictionary["demo"] };
  * o respiro do topo e o título encolhem com a altura (svh); se ainda faltar espaço, quem
  * encolhe é o bloco de texto (min-h-0), nunca a área da dock.
  */
-export function Hero({ t, demo }: HeroProps) {
+export function Hero({ t, demo, community, locale }: HeroProps) {
   return (
     <section
       id="top"
@@ -57,6 +63,7 @@ export function Hero({ t, demo }: HeroProps) {
           {t.subtitle}
         </p>
         <HeroCta t={t} />
+        <Community t={community} locale={locale} />
       </div>
       <DockStage label={t.demoLabel}>
         <DockDemoLazy t={demo} />

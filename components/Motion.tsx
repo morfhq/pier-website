@@ -68,18 +68,21 @@ function scroll(gsap: Gsap) {
     );
   }
 
-  // O contador de downloads sobe até o total na primeira vez que aparece.
+  // O contador de downloads sobe até o total junto com a entrada dele. Se ela já passou quando o
+  // GSAP chega, o número fica como está, em vez de voltar a zero na frente de quem lê.
   for (const el of gsap.utils.toArray<HTMLElement>("[data-count]")) {
-    const total = Number(el.dataset.count);
+    const intro = el.closest(".intro-rise")?.getAnimations()[0];
+    const wait = Number(intro?.effect?.getTiming().delay) - Number(intro?.currentTime);
+    if (!(wait > 0)) continue;
     const now = { value: 0 };
     const write = () => (el.textContent = Math.round(now.value).toLocaleString(el.dataset.lang));
     write();
     gsap.to(now, {
-      value: total,
+      value: Number(el.dataset.count),
+      delay: wait / 1000,
       duration: 1.6,
       ease: "power3.out",
       onUpdate: write,
-      scrollTrigger: { trigger: el, start: "top 90%", once: true },
     });
   }
 

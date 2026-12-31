@@ -31,7 +31,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <OSProvider downloads={getDownloads(t.downloads, version)}>
         <Header t={t.nav} notes={t.systems.notes} locale={lang} page="home" />
         <main id="content" className="overflow-x-clip">
-          <Hero t={t.hero} demo={t.demo} />
+          <Hero t={t.hero} demo={t.demo} community={t.community} locale={lang} />
           <Manifesto text={t.manifesto} />
           <Features t={t.features} />
           <WidgetsGallery t={t.widgets} demo={t.demo} />

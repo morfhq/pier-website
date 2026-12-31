@@ -1,5 +1,5 @@
 /**
- * Quem deu estrela no Pier, para as fotos da seção de download (o id monta o endereço da foto). A
+ * Quem deu estrela no Pier, para as fotos do começo da página (o id monta o endereço da foto). A
  * lista é mantida à mão porque a API do GitHub só a entrega com login, e para ninguém aparecer no
  * site sem a gente ter visto a foto. Ficam de fora a equipe e quem não tem foto. Para atualizar:
  * gh api repos/morfhq/pier-dock/stargazers --paginate --jq '.[] | [.login, .id]'

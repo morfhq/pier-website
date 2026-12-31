@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getCommunity } from "@/lib/community";
 import { fill, localeInfo, type Dictionary, type Locale } from "@/lib/i18n";
 import { links } from "@/lib/site";
+import { introOrder } from "./intro";
 
 /** Quantas vezes o Pier foi baixado (o número sobe em Motion.tsx) e quem deu estrela no GitHub. */
 export async function Community({ t, locale }: { t: Dictionary["community"]; locale: Locale }) {
@@ -10,7 +11,10 @@ export async function Community({ t, locale }: { t: Dictionary["community"]; loc
   const total = downloads.toLocaleString(lang);
 
   return (
-    <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-6 text-[15px] text-fg-3">
+    <div
+      {...introOrder(4)}
+      className="mt-3 flex intro-rise flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px] text-fg-3"
+    >
       <p className="m-0">
         <span className="sr-only">{fill(t.downloads, { n: total })}</span>
         <span aria-hidden="true">
@@ -31,9 +35,9 @@ export async function Community({ t, locale }: { t: Dictionary["community"]; loc
         rel="noopener"
         className="flex items-center gap-3 transition-colors hover:text-fg"
       >
-        <span aria-hidden="true" className="dock-stage flex pl-2">
+        <span aria-hidden="true" className="flex pl-2">
           {people.map(({ login, avatar }) => (
-            <span key={login} className="-ml-2 dock-pop">
+            <span key={login} className="-ml-2">
               <Image
                 src={avatar}
                 alt=""
