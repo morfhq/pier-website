@@ -21,10 +21,10 @@ export type PlatformPageId = Exclude<ProductPageId, "home">;
  * é o que faz a workflow `IndexNow` avisar os buscadores.
  */
 export const lastModified: Record<PageId, string> = {
-  home: "2026-12-30",
-  windows: "2026-12-30",
-  macos: "2026-12-30",
-  linux: "2026-12-30",
+  home: "2026-12-31",
+  windows: "2026-12-31",
+  macos: "2026-12-31",
+  linux: "2026-12-31",
   "code-signing-policy": "2026-12-31",
   privacy: "2026-12-31",
 };

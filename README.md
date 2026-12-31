@@ -1,6 +1,6 @@
 # Site do Pier
 
-Landing page do [Pier](https://github.com/pier-dock/pier-dock), a dock para macOS, Windows e Linux. Feita com Next.js 16 (App Router), TypeScript strict e Tailwind CSS v4. Todas as rotas são geradas no build (SSG); só a detecção do sistema operacional acontece no navegador.
+Landing page do [Pier](https://github.com/morfhq/pier-dock), a dock para macOS, Windows e Linux. Feita com Next.js 16 (App Router), TypeScript strict e Tailwind CSS v4. Todas as rotas são geradas no build (SSG); só a detecção do sistema operacional acontece no navegador.
 
 ## Como rodar
 
@@ -28,7 +28,7 @@ Copie `.env.example` para `.env.local` e ajuste. Todas são públicas (`NEXT_PUB
 | Variável                  | Padrão                                                    | Uso                                                                                                                                                                    |
 | ------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`    | domínio de produção da Vercel, ou `http://localhost:3000` | URL canônica: `metadataBase`, sitemap, robots e JSON-LD. Na Vercel pode ficar vazia: o site usa o domínio de produção do projeto (`*.vercel.app` ou o domínio próprio) |
-| `NEXT_PUBLIC_GITHUB_REPO` | `pier-dock/pier-dock`                                     | Repositório no formato `dono/repo`: links do GitHub e URLs de download                                                                                                 |
+| `NEXT_PUBLIC_GITHUB_REPO` | `morfhq/pier-dock`                                        | Repositório no formato `dono/repo`: links do GitHub e URLs de download                                                                                                 |
 | `NEXT_PUBLIC_VERSION`     | `0.3.0`                                                   | Só um último recurso: a versão de verdade vem da última release do GitHub e esta vale apenas se ele não responder no build                                             |
 
 Na Vercel, defina as três em **Settings > Environment Variables** para Production (e Preview, se quiser os links certos nos previews).
@@ -100,7 +100,7 @@ Para adicionar um idioma:
 
 - **Páginas:** para criar uma, inclua-a em `lib/pages.ts`. Sitemap, hreflang e canonical vêm do registro.
 - **Imagens de compartilhamento:** o desenho fica em `lib/ogImage.tsx` e os PNGs em `public/og`. Ao mudar o desenho, um título ou criar uma página, rode `pnpm og` e aumente a versão em `ogImagePath` (`lib/seo.ts`). Um teste falha se os PNGs ficarem desatualizados.
-- **Fatos:** requisitos, limites e instruções vêm do [guia do app](https://github.com/pier-dock/pier-dock/blob/main/docs/guide.md). Quando ele mudar, atualize `lib/i18n/platforms.*.ts` e `faq` nos dicionários.
+- **Fatos:** requisitos, limites e instruções vêm do [guia do app](https://github.com/morfhq/pier-dock/blob/main/docs/guide.md). Quando ele mudar, atualize `lib/i18n/platforms.*.ts` e `faq` nos dicionários.
 - **FAQ:** a seção visível, o `FAQPage` do JSON-LD e o `llms.txt` usam o mesmo texto. Cada resposta deve fazer sentido sozinha, já na primeira frase. `pages` acrescenta links para as páginas de sistema.
 - **Datas:** ao mudar o texto de uma página, atualize `lastModified` em `lib/pages.ts`. A data vai para o sitemap e, no push para a `main`, a workflow `IndexNow` espera o deploy e avisa o Bing e outros buscadores (o Google não usa IndexNow). A chave é pública: fica em `scripts/indexnow.mjs` e em `public/<chave>.txt`.
 - **Nome:** o produto se chama Pier. "Pier Dock" aparece nos títulos de todas as páginas e no nome do site (`WebSite` do JSON-LD e `og:site_name`) porque é assim que as pessoas procuram. As páginas de sistema dizem "dock for Windows", "Mac" ou "Linux" no título e no H1.

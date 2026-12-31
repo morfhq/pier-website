@@ -194,7 +194,7 @@ export const ptBR: Dictionary = {
       },
       {
         q: "O Pier é o mesmo app que o pierdock.app?",
-        a: "Não, são projetos diferentes. Este Pier é gratuito, de código aberto e funciona no Windows, macOS e Linux. O site oficial é pierdock.dev e o código fica em github.com/pier-dock/pier-dock.",
+        a: "Não, são projetos diferentes. Este Pier é gratuito, de código aberto e funciona no Windows, macOS e Linux. O site oficial é pierdock.dev e o código fica em github.com/morfhq/pier-dock.",
       },
     ],
   },

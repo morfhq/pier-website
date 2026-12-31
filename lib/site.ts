@@ -10,7 +10,7 @@ export const siteUrl = trimSlash(
   process.env.NEXT_PUBLIC_SITE_URL ||
     (vercelProduction ? `https://${vercelProduction}` : "http://localhost:3000"),
 );
-export const githubRepo = process.env.NEXT_PUBLIC_GITHUB_REPO || "pier-dock/pier-dock";
+export const githubRepo = process.env.NEXT_PUBLIC_GITHUB_REPO || "morfhq/pier-dock";
 /** Só vale quando o GitHub não responde; a versão de verdade vem de `getLatestVersion`. */
 export const fallbackVersion = (process.env.NEXT_PUBLIC_VERSION || "0.3.0").replace(/^v/, "");
 

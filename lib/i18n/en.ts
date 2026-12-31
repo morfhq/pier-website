@@ -194,7 +194,7 @@ export const en = {
       },
       {
         q: "Is Pier the same app as pierdock.app?",
-        a: "No, they are separate projects. This Pier is free and open source, and it runs on Windows, macOS, and Linux. Its official site is pierdock.dev and its code is at github.com/pier-dock/pier-dock.",
+        a: "No, they are separate projects. This Pier is free and open source, and it runs on Windows, macOS, and Linux. Its official site is pierdock.dev and its code is at github.com/morfhq/pier-dock.",
       },
     ] as Question[],
   },
