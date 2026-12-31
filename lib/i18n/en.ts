@@ -284,7 +284,7 @@ export const en = {
     dateOrder: "month-day" as "month-day" | "day-month",
   },
   footer: {
-    madeBy: "Made by the Pier Team",
+    madeBy: "Made by Morf",
     label: "Footer",
     product: "Product",
     widgets: "Widgets",

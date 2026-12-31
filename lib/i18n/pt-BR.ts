@@ -283,7 +283,7 @@ export const ptBR: Dictionary = {
     dateOrder: "day-month",
   },
   footer: {
-    madeBy: "Feito pelo Pier Team",
+    madeBy: "Feito pela Morf",
     label: "Rodapé",
     product: "Produto",
     widgets: "Widgets",
