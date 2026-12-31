@@ -48,7 +48,7 @@ export function SystemsMenu({ t, notes, locale, page, className }: SystemsMenuPr
                   aria-current={p === page ? "page" : undefined}
                   className="flex gap-3.5 rounded-[11px] p-3 transition-colors hover:bg-white/8 aria-[current]:bg-white/6"
                 >
-                  <Icon size={18} className="mt-0.5 shrink-0 self-start" />
+                  <Icon size={18} className="mt-0.5 shrink-0" />
                   <span>
                     <span className="block text-sm font-medium">{systemName[p]}</span>
                     <span className="mt-0.5 block text-[13px] leading-[1.45] text-fg-3">
