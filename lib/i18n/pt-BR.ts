@@ -155,7 +155,7 @@ export const ptBR: Dictionary = {
   },
   reviews: {
     title: { lead: "Quem usa o Pier.", rest: "O que dizem dele." },
-    source: "Comentários deixados no LinkedIn, com pequenas edições.",
+    source: "Comentários de quem usa o Pier, com pequenas edições.",
   },
   community: {
     downloads: "{n} downloads",
