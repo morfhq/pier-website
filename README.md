@@ -50,6 +50,8 @@ Os nomes dos arquivos seguem o padrão do `tauri-action` no repositório do app 
 > [!IMPORTANT]
 > A versão é resolvida no build (o site é estático), então uma release nova só aparece depois de um novo deploy. Quem dispara esse deploy é a workflow `Deploy site` do repositório do app, que chama o **Deploy Hook** da Vercel quando uma release é publicada — por isso, publique a release só depois que todos os instaladores terminarem de subir. Releases em rascunho não contam como _latest_.
 
+O contador de downloads e o de estrelas vêm da API do GitHub ([`lib/community.ts`](lib/community.ts)), renovados uma vez por dia. O de downloads soma só os instaladores. Sem resposta do GitHub, valem os números fixos do arquivo. As fotos são sorteadas todo dia da lista em [`lib/stargazers.ts`](lib/stargazers.ts). Se isso acontecer com frequência, defina `GITHUB_TOKEN` na Vercel (um token sem nenhuma permissão basta). Os comentários ficam em [`lib/reviews.ts`](lib/reviews.ts).
+
 Para mudar um nome de arquivo, edite `buildDownloads()`. Os textos (botões e requisitos) ficam em `downloads` nos dicionários de `lib/i18n/`. Os testes em `tests/downloads.test.ts` conferem se todo sistema tem todos os campos.
 
 ## Estrutura

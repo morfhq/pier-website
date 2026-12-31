@@ -8,6 +8,7 @@ import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { Manifesto } from "@/components/Manifesto";
 import { OSProvider } from "@/components/OSProvider";
+import { Reviews } from "@/components/Reviews";
 import { SkipLink } from "@/components/SkipLink";
 import { SystemsSection } from "@/components/SystemsSection";
 import { WidgetsGallery } from "@/components/WidgetsGallery";
@@ -35,6 +36,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <Features t={t.features} />
           <WidgetsGallery t={t.widgets} demo={t.demo} />
           <SystemsSection t={t} locale={lang} />
+          <Reviews t={t.reviews} locale={lang} />
           <Faq
             title={t.faq.title}
             items={t.faq.items}

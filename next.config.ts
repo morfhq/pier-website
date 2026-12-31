@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Fotos do GitHub passam pelo nosso servidor: o navegador de quem visita não fala com o GitHub.
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "avatars.githubusercontent.com", pathname: "/u/**" },
+    ],
+  },
   // Libera o dev server para outros aparelhos da rede local (celular, outro PC); sem isso o
   // Next bloqueia o JS de dev e a página não hidrata.
   allowedDevOrigins: ["192.168.*.*"],

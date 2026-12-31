@@ -22,6 +22,7 @@ export const links = {
   repo: repoUrl,
   releases: `${repoUrl}/releases`,
   latestRelease: `${repoUrl}/releases/latest`,
+  stargazers: `${repoUrl}/stargazers`,
   issues: `${repoUrl}/issues/new`,
   guide: `${repoUrl}/blob/main/docs/guide.md`,
   guidePt: `${repoUrl}/blob/main/docs/guide.pt-BR.md`,

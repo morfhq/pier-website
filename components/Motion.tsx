@@ -68,6 +68,21 @@ function scroll(gsap: Gsap) {
     );
   }
 
+  // O contador de downloads sobe até o total na primeira vez que aparece.
+  for (const el of gsap.utils.toArray<HTMLElement>("[data-count]")) {
+    const total = Number(el.dataset.count);
+    const now = { value: 0 };
+    const write = () => (el.textContent = Math.round(now.value).toLocaleString(el.dataset.lang));
+    write();
+    gsap.to(now, {
+      value: total,
+      duration: 1.6,
+      ease: "power3.out",
+      onUpdate: write,
+      scrollTrigger: { trigger: el, start: "top 90%", once: true },
+    });
+  }
+
   // --drift vai de 1 a -1 enquanto o elemento cruza a tela; no meio dela, tudo está no lugar.
   for (const el of gsap.utils.toArray<HTMLElement>(".scroll-drift")) {
     gsap.fromTo(
@@ -169,7 +184,8 @@ export function Motion() {
         scroll(gsap);
         // Quem já está na tela quando o GSAP chega vai direto ao ponto certo, sem piscar.
         ScrollTrigger.refresh();
-        for (const trigger of ScrollTrigger.getAll()) trigger.getTween?.()?.progress(1);
+        for (const trigger of ScrollTrigger.getAll())
+          if (trigger.vars.scrub) trigger.getTween?.()?.progress(1);
         // Abrir uma pergunta ou filtrar os widgets muda a altura da página: refaz as contas.
         let height = document.body.offsetHeight;
         const resize = new ResizeObserver(() => {
@@ -185,6 +201,8 @@ export function Motion() {
           resize.disconnect();
           for (const panel of document.querySelectorAll(".bar-panel[data-scroll]"))
             panel.removeAttribute("data-scroll");
+          for (const el of document.querySelectorAll<HTMLElement>("[data-count]"))
+            el.textContent = Number(el.dataset.count).toLocaleString(el.dataset.lang);
           stopLight();
           stopSpots();
         };

@@ -153,6 +153,14 @@ export const en = {
       linux: "On GNOME and KDE Plasma, Wayland or X11.",
     },
   },
+  reviews: {
+    title: { lead: "People using Pier.", rest: "What they say about it." } as Lead,
+    source: "Comments left on LinkedIn, translated from Portuguese.",
+  },
+  community: {
+    downloads: "{n} downloads",
+    stars: "stars on GitHub",
+  },
   faq: {
     title: { lead: "Questions.", rest: "Straight answers." } as Lead,
     items: [

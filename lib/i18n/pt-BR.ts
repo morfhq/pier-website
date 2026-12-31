@@ -153,6 +153,14 @@ export const ptBR: Dictionary = {
       linux: "No GNOME e no KDE Plasma, em Wayland ou X11.",
     },
   },
+  reviews: {
+    title: { lead: "Quem usa o Pier.", rest: "O que dizem dele." },
+    source: "Comentários deixados no LinkedIn.",
+  },
+  community: {
+    downloads: "{n} downloads",
+    stars: "estrelas no GitHub",
+  },
   faq: {
     title: { lead: "Perguntas.", rest: "Respostas diretas." },
     items: [
