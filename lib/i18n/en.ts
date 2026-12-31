@@ -279,11 +279,18 @@ export const en = {
   footer: {
     madeBy: "Made by the Pier Team",
     label: "Footer",
-    github: "GitHub",
-    githubLabel: "Pier's code on GitHub",
+    product: "Product",
+    widgets: "Widgets",
+    resources: "Resources",
+    guide: "User guide",
+    faq: "Questions",
     releases: "Release notes",
-    releasesLabel: "Pier release notes",
+    project: "Project",
+    github: "GitHub",
     issues: "Report an issue",
+    morf: "Morf",
+    legal: "Legal",
+    license: "License",
   },
 };
 

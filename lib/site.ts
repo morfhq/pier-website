@@ -24,6 +24,7 @@ export const links = {
   latestRelease: `${repoUrl}/releases/latest`,
   issues: `${repoUrl}/issues/new`,
   guide: `${repoUrl}/blob/main/docs/guide.md`,
+  guidePt: `${repoUrl}/blob/main/docs/guide.pt-BR.md`,
   morf: "https://github.com/morfhq",
 } as const;
 

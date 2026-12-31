@@ -66,6 +66,7 @@ app/
   apple-icon.tsx  icon.svg  favicon.ico  manifest.ts  sitemap.ts  robots.ts
   globals.css           tokens do @theme, vidro, temas dos widgets e animações de rolagem
 assets/apps/            ícones SVG dos apps da demo
+assets/tux.svg          Tux original, de Larry Ewing (lewing@isc.tamu.edu) e The GIMP; vetor de Simon Budig e Garrett LeSage
 assets/og/              onda em pontos das imagens de compartilhamento
 public/og/              imagens de compartilhamento prontas, uma por página e idioma
 components/             seções da página; DockDemo/ é a demo interativa

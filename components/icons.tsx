@@ -1,7 +1,10 @@
 import type { OS } from "@/lib/os";
-import type { SVGProps } from "react";
+import Image from "next/image";
+import type { ComponentType, SVGProps } from "react";
+import tux from "@/assets/tux.svg";
 
 type IconProps = Omit<SVGProps<SVGSVGElement>, "children"> & { size?: number };
+type OsIconProps = { size?: number; className?: string };
 
 function Icon({
   size = 18,
@@ -27,16 +30,6 @@ function Icon({
   );
 }
 
-export function DownloadIcon(props: IconProps) {
-  return (
-    <Icon strokeWidth={2.4} {...props}>
-      <path d="M12 3v12" />
-      <path d="m7 10 5 5 5-5" />
-      <path d="M5 21h14" />
-    </Icon>
-  );
-}
-
 export function AppleIcon(props: IconProps) {
   return (
     <Icon fill="currentColor" stroke="none" {...props}>
@@ -56,25 +49,27 @@ export function WindowsIcon(props: IconProps) {
   );
 }
 
-/** Pinguim do Linux. A barriga, os olhos e o bico usam a cor do botão claro onde ele aparece. */
-export function LinuxIcon(props: IconProps) {
+/**
+ * O Tux original, colorido. Desenho de Larry Ewing (lewing@isc.tamu.edu) com o GIMP; vetor de Simon
+ * Budig e Garrett LeSage (github.com/garrett/Tux).
+ */
+export function LinuxIcon({ size = 18, className }: OsIconProps) {
+  // Ele é mais estreito que os outros ícones: um pouco mais alto, fica com o mesmo peso.
+  const height = Math.round(size * 1.2);
   return (
-    <Icon fill="currentColor" stroke="none" {...props}>
-      <circle cx="12" cy="7" r="4.8" />
-      <ellipse cx="12" cy="15" rx="6.6" ry="7.2" />
-      <path d="M4.6 21.4c1.4-1.3 3.6-1.3 4.8.5-1.6 1-3.6.9-4.8-.5zm14.8 0c-1.4-1.3-3.6-1.3-4.8.5 1.6 1 3.6.9 4.8-.5z" />
-      <g className="fill-fg">
-        <ellipse cx="12" cy="16" rx="3.8" ry="4.9" />
-        <circle cx="10.3" cy="6.4" r="1.15" />
-        <circle cx="13.7" cy="6.4" r="1.15" />
-        <path d="M10.4 8.6h3.2L12 10.4z" />
-      </g>
-    </Icon>
+    <Image
+      src={tux}
+      alt=""
+      width={Math.round((height * 216) / 256)}
+      height={height}
+      loading="eager"
+      className={className}
+    />
   );
 }
 
 /**
- * O Tux em detalhe, para tamanhos grandes (nos pequenos, use LinuxIcon). Traçado do Simple Icons
+ * O Tux em detalhe, para tamanhos grandes (nos pequenos, use LinuxIcon, colorido). Traçado do Simple Icons
  * (CC0), separado em partes: todas na cor do texto, com o corpo mais escuro que a barriga.
  * O viewBox tem folga para ele caber inteiro no card.
  */
@@ -327,7 +322,7 @@ export function ArrowIcon({ size = 18, className }: { size?: number; className?:
   );
 }
 
-export const osIcon: Record<OS, typeof AppleIcon> = {
+export const osIcon: Record<OS, ComponentType<OsIconProps>> = {
   mac: AppleIcon,
   win: WindowsIcon,
   linux: LinuxIcon,

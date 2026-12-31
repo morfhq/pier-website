@@ -674,6 +674,12 @@ html.intro-lock {
   }
 }
 
+/* Marca gigante do rodapé: some antes de chegar à borda de baixo. As medidas seguem a largura dela. */
+@utility footer-mark {
+  container-type: inline-size;
+  mask: linear-gradient(to bottom, #000 5%, transparent);
+}
+
 @utility scrollbar-none {
   scrollbar-width: none;
 }
