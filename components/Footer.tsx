@@ -1,5 +1,5 @@
 import { fill, type Dictionary, type Locale } from "@/lib/i18n";
-import { pagePath, platformPages, systemName } from "@/lib/pages";
+import { legalPages, pagePath, platformPages, systemName } from "@/lib/pages";
 import { links } from "@/lib/site";
 import { LogoMark } from "./Logo";
 
@@ -8,10 +8,11 @@ const footerLink = "text-fg-2 transition-colors hover:text-fg";
 type FooterProps = {
   t: Dictionary["footer"];
   platform: Dictionary["platformPage"];
+  legal: Dictionary["legal"];
   locale: Locale;
 };
 
-export function Footer({ t, platform, locale }: FooterProps) {
+export function Footer({ t, platform, legal, locale }: FooterProps) {
   return (
     <footer className="border-t border-line-8 px-6 py-10">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-6 text-[13px] text-fg-3">
@@ -56,6 +57,13 @@ export function Footer({ t, platform, locale }: FooterProps) {
                 {t.issues}
               </a>
             </li>
+            {legalPages.map((page) => (
+              <li key={page}>
+                <a href={pagePath(locale, page)} className={footerLink}>
+                  {legal[page].title}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>

@@ -60,6 +60,7 @@ app/
     layout.tsx          layout raiz por idioma: <html lang>, fontes e viewport
     page.tsx            a landing
     windows/ macos/ linux/  página de cada sistema (todas usam components/PlatformPage.tsx)
+    code-signing-policy/ privacy/  políticas (usam components/LegalPage.tsx)
   llms.txt/route.ts     resumo do Pier em Markdown para IAs (lib/llms.ts)
   global-not-found.tsx  página 404
   apple-icon.tsx  icon.svg  favicon.ico  manifest.ts  sitemap.ts  robots.ts
@@ -73,7 +74,8 @@ components/             seções da página; DockDemo/ é a demo interativa
   widgets/              um arquivo por widget da dock, desenhado como na dock (Tile.tsx é o vidro)
 lib/
   i18n/                 en.ts (define o tipo Dictionary), pt-BR.ts e index.ts (idiomas, rotas, fill);
-                        platforms.*.ts têm os textos das páginas por sistema
+                        platforms.*.ts têm os textos das páginas por sistema;
+                        legal.*.ts, os das políticas (links em lib/legalLinks.ts)
   os.ts                 detectPlatform(): função pura que recebe UA e client hints
   downloads.ts          dados de download por sistema
   pages.ts              registro das páginas: rotas, sitemap, hreflang e imagens saem daqui

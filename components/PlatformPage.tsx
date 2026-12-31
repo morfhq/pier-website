@@ -152,7 +152,7 @@ export async function PlatformPage({ params, page }: PlatformPageProps) {
           </nav>
         </main>
       </OSProvider>
-      <Footer t={t.footer} platform={t.platformPage} locale={lang} />
+      <Footer t={t.footer} platform={t.platformPage} legal={t.legal} locale={lang} />
       <JsonLd data={buildJsonLd({ t, locale: lang, version, page })} />
     </div>
   );

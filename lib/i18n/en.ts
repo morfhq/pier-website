@@ -1,3 +1,4 @@
+import { legalEn } from "./legal.en";
 import { platformsEn } from "./platforms.en";
 import type { Lead, Question } from "./platforms";
 
@@ -198,6 +199,7 @@ export const en = {
     ] as Question[],
   },
   platforms: platformsEn,
+  legal: legalEn,
   platformPage: {
     navLabel: "Pier by system",
     linkTo: "Pier Dock for {os}",

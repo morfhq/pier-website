@@ -3,8 +3,17 @@ import { describe, expect, it } from "vitest";
 import robots, { aiCrawlers } from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { getDictionary, locales } from "@/lib/i18n";
+import { legalLinks } from "@/lib/legalLinks";
 import { buildLlmsTxt } from "@/lib/llms";
-import { allPages, lastModified, pageOs, pagePath, platformPages } from "@/lib/pages";
+import {
+  allPages,
+  lastModified,
+  legalPages,
+  pageOs,
+  pagePath,
+  platformPages,
+  productPages,
+} from "@/lib/pages";
 import { absoluteUrl, buildJsonLd, buildMetadata, languages, ogImagePath } from "@/lib/seo";
 import { indexNowKey } from "@/scripts/indexnow.mjs";
 
@@ -14,8 +23,6 @@ type Node = { "@type": string } & Record<string, unknown>;
 describe.each(allPages)("SEO de $page em $locale", ({ locale, page }) => {
   const t = getDictionary(locale);
   const meta = buildMetadata(t, locale, page);
-  const graph = buildJsonLd({ t, locale, version, page })["@graph"] as Node[];
-  const node = (type: string) => graph.find((n) => n["@type"] === type);
 
   it("mantém título e description num tamanho que o Google mostra inteiro", () => {
     expect(String(meta.title).length).toBeLessThanOrEqual(60);
@@ -29,6 +36,12 @@ describe.each(allPages)("SEO de $page em $locale", ({ locale, page }) => {
     });
     expect(meta.openGraph?.images).toMatchObject([{ url: ogImagePath(locale, page) }]);
   });
+});
+
+describe.each(productPages)("JSON-LD de $page em $locale", ({ locale, page }) => {
+  const t = getDictionary(locale);
+  const graph = buildJsonLd({ t, locale, version, page })["@graph"] as Node[];
+  const node = (type: string) => graph.find((n) => n["@type"] === type);
 
   it("descreve o app como gratuito, com a licença e a versão", () => {
     expect(node("SoftwareApplication")).toMatchObject({
@@ -77,7 +90,7 @@ describe("hreflang", () => {
 
 it("o sitemap lista todas as páginas nos dois idiomas", () => {
   const urls = sitemap().map((entry) => entry.url);
-  expect(urls).toHaveLength(8);
+  expect(urls).toHaveLength(12);
   expect(urls).toContain(absoluteUrl("/pt-br/windows"));
 });
 
@@ -108,7 +121,7 @@ it.each([
 });
 
 it("o nome do site é Pier Dock no JSON-LD e no Open Graph", () => {
-  for (const { locale, page } of allPages) {
+  for (const { locale, page } of productPages) {
     const t = getDictionary(locale);
     const graph = buildJsonLd({ t, locale, version, page })["@graph"] as Node[];
     expect(graph.find((n) => n["@type"] === "WebSite")?.name).toBe("Pier Dock");
@@ -135,4 +148,34 @@ it("o llms.txt traz a versão, a licença, a FAQ e o link de cada sistema", () =
   expect(text).toContain("GPL-3.0-or-later");
   for (const page of platformPages) expect(text).toContain(absoluteUrl(pagePath("en", page)));
   for (const { q } of getDictionary("en").faq.items) expect(text).toContain(q);
+});
+
+describe("política de assinatura", () => {
+  const text = (locale: "en" | "pt-br") =>
+    JSON.stringify(getDictionary(locale).legal["code-signing-policy"]);
+
+  // Texto exigido pela SignPath Foundation: https://signpath.org/terms.html
+  it("traz o crédito exigido, em inglês, nos dois idiomas", () => {
+    for (const locale of locales) {
+      expect(text(locale)).toContain(
+        "Free code signing provided by [SignPath.io](signpathIo), certificate by [SignPath Foundation](signpathFoundation)",
+      );
+    }
+  });
+
+  it("usa o termo Code signing policy no link do rodapé em inglês", () => {
+    expect(getDictionary("en").legal["code-signing-policy"].title).toBe("Code signing policy");
+  });
+
+  it("só usa links que existem", () => {
+    for (const locale of locales) {
+      const targets = legalLinks(locale);
+      for (const page of legalPages) {
+        const copy = JSON.stringify(getDictionary(locale).legal[page]);
+        for (const [, key] of copy.matchAll(/\]\((\w+)\)/g)) {
+          expect(Object.keys(targets)).toContain(key);
+        }
+      }
+    }
+  });
 });

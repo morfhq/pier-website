@@ -1,4 +1,5 @@
 import type { Dictionary } from "./en";
+import { legalPtBR } from "./legal.pt-BR";
 import { platformsPtBR } from "./platforms.pt-BR";
 
 export const ptBR: Dictionary = {
@@ -198,6 +199,7 @@ export const ptBR: Dictionary = {
     ],
   },
   platforms: platformsPtBR,
+  legal: legalPtBR,
   platformPage: {
     navLabel: "Pier por sistema",
     linkTo: "Pier Dock para {os}",

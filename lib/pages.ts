@@ -2,9 +2,19 @@ import { localePath, locales, type Locale } from "./i18n";
 import type { OS } from "./os";
 
 /** Todas as páginas do site. Rotas, sitemap, hreflang, imagens OG e llms.txt saem daqui. */
-export const pages = ["home", "windows", "macos", "linux"] as const;
+export const pages = [
+  "home",
+  "windows",
+  "macos",
+  "linux",
+  "code-signing-policy",
+  "privacy",
+] as const;
 export type PageId = (typeof pages)[number];
-export type PlatformPageId = Exclude<PageId, "home">;
+/** Páginas só de texto: não descrevem o app no JSON-LD e usam a imagem de compartilhamento da home. */
+export type LegalPageId = "code-signing-policy" | "privacy";
+export type ProductPageId = Exclude<PageId, LegalPageId>;
+export type PlatformPageId = Exclude<ProductPageId, "home">;
 
 /**
  * Dia da última mudança de conteúdo de cada página, para o sitemap. Atualize ao mudar o texto dela:
@@ -15,7 +25,14 @@ export const lastModified: Record<PageId, string> = {
   windows: "2026-12-30",
   macos: "2026-12-30",
   linux: "2026-12-30",
+  "code-signing-policy": "2026-12-31",
+  privacy: "2026-12-31",
 };
+
+export const legalPages: readonly LegalPageId[] = ["code-signing-policy", "privacy"];
+
+export const isLegalPage = (page: PageId): page is LegalPageId =>
+  (legalPages as readonly PageId[]).includes(page);
 
 export const platformPages: readonly PlatformPageId[] = ["windows", "macos", "linux"];
 
@@ -37,6 +54,11 @@ export function pagePath(locale: Locale, page: PageId) {
 
 /** Nome do arquivo da imagem de compartilhamento: `en.png`, `pt-br-linux.png`. */
 export const ogCard = (locale: Locale, page: PageId) =>
-  page === "home" ? `${locale}.png` : `${locale}-${page}.png`;
+  page === "home" || isLegalPage(page) ? `${locale}.png` : `${locale}-${page}.png`;
 
 export const allPages = locales.flatMap((locale) => pages.map((page) => ({ locale, page })));
+
+/** A home e as páginas de sistema, nos dois idiomas. */
+export const productPages = allPages.filter(
+  (target): target is { locale: Locale; page: ProductPageId } => !isLegalPage(target.page),
+);

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { brand } from "./brand";
 import { getDownloads } from "./downloads";
 import { getDictionary, isLocale, locales, type Dictionary, type Locale } from "./i18n";
-import { ogCard, pageOs, pagePath, type PageId } from "./pages";
+import { isLegalPage, ogCard, pageOs, pagePath, type PageId, type ProductPageId } from "./pages";
 import { authors, license, links, siteUrl } from "./site";
 
 /** hreflang → caminho da mesma página em cada idioma. O x-default aponta para o inglês. */
@@ -21,8 +21,12 @@ export const absoluteUrl = (path: string) => `${siteUrl}${path}`;
  */
 export const ogImagePath = (locale: Locale, page: PageId) => `/og/${ogCard(locale, page)}?v=4`;
 
-const pageMeta = (t: Dictionary, page: PageId) =>
-  page === "home" ? t.meta : t.platforms[pageOs[page]].meta;
+const pageMeta = (t: Dictionary, page: PageId) => {
+  if (page === "home") return t.meta;
+  // A imagem é a da home, então o texto alternativo também.
+  if (isLegalPage(page)) return { ...t.legal[page].meta, ogAlt: t.meta.ogAlt };
+  return t.platforms[pageOs[page]].meta;
+};
 
 export function buildMetadata(t: Dictionary, locale: Locale, page: PageId): Metadata {
   const path = pagePath(locale, page);
@@ -74,7 +78,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-type JsonLdInput = { t: Dictionary; locale: Locale; version: string; page: PageId };
+type JsonLdInput = { t: Dictionary; locale: Locale; version: string; page: ProductPageId };
 
 export function buildJsonLd({ t, locale, version, page }: JsonLdInput) {
   const org = `${siteUrl}/#organization`;
