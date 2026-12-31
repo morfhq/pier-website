@@ -152,6 +152,18 @@
   image-rendering: pixelated;
 }
 
+/* Os mesmos pontos, mais claros, só em volta do mouse (--mx, --my). */
+@utility sun-lit {
+  @apply dither-sun;
+  opacity: 0;
+  filter: brightness(1.9) saturate(1.15);
+  mask: radial-gradient(
+    circle 260px at calc(var(--mx, 0) * 1px) calc(var(--my, 0) * 1px),
+    #000,
+    transparent
+  );
+}
+
 /* Imprime o próprio elemento em pontos, com a luz vindo de cima à esquerda. */
 @utility dither-light {
   mask: url("/dither/light.png") center / 200px 200px no-repeat;
@@ -298,35 +310,15 @@ html.intro-lock {
   }
 }
 
-@keyframes reveal {
-  from {
-    opacity: 0;
-    translate: 0 40px;
-    scale: 0.97;
-  }
-}
-
-@keyframes reveal-blur {
-  from {
-    translate: 0 64px;
-    scale: 0.94;
-    filter: blur(12px);
-  }
-}
-
 /*
- * Animações ligadas à rolagem (scroll-driven), sem JS. Sem suporte ou com
- * prefers-reduced-motion, o elemento fica no estado final: nada some.
- * --reveal-step atrasa a entrada para escalonar itens lado a lado.
+ * Animações ligadas à rolagem: o GSAP (Motion.tsx) leva --off de 1 a 0. Sem JavaScript ou com
+ * prefers-reduced-motion, --off não existe e o elemento fica no estado final: nada some.
+ * --reveal-step aumenta o percurso para escalonar itens lado a lado.
  */
 @utility reveal {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--reveal-step, 0) * 12%) entry 100%;
-    }
-  }
+  opacity: calc(1 - var(--off, 0));
+  translate: 0 calc(var(--off, 0) * (56px + var(--reveal-step, 0) * 36px));
+  scale: calc(1 - var(--off, 0) * 0.04);
 }
 
 @utility reveal-step-* {
@@ -335,14 +327,32 @@ html.intro-lock {
 
 /* Sem fade (o desfoque some sozinho): seguro para texto mesmo no meio da animação. */
 @utility reveal-blur {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: reveal-blur linear both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--reveal-step, 0) * 10%) cover
-        calc(30% + var(--reveal-step, 0) * 5%);
-    }
-  }
+  translate: 0 calc(var(--off, 0) * 64px);
+  scale: calc(1 - var(--off, 0) * 0.06);
+  filter: blur(calc(var(--off, 0) * 12px));
+}
+
+/* Mapa de contribuições: as semanas acendem da esquerda para a direita. */
+@utility grid-sweep {
+  clip-path: inset(0 calc(var(--off, 0) * 100%) 0 0);
+}
+
+/* Um app entrando na dock. */
+@utility dock-pop {
+  transform-origin: bottom;
+  opacity: calc(1 - var(--off, 0));
+  translate: 0 calc(var(--off, 0) * 60%);
+  scale: calc(1 - var(--off, 0) * 0.5);
+}
+
+@utility sun-rise {
+  translate: 0 calc(var(--off, 0) * 75%);
+}
+
+@utility logo-rise {
+  opacity: calc(1 - var(--off, 0));
+  translate: 0 calc(var(--off, 0) * 140px);
+  scale: calc(1 - var(--off, 0) * 0.35);
 }
 
 /*
@@ -428,70 +438,59 @@ html.intro-lock {
   }
 }
 
-/* Painéis da home (SystemsSection): a mesma troca no hover e no foco; no toque, pela rolagem. */
-@keyframes panel-leave {
-  to {
-    translate: 0 160%;
-    opacity: 0;
-  }
-}
-
-@keyframes panel-arrive {
-  from {
-    translate: 0 160%;
-    opacity: 0;
-  }
-}
-
-@utility bar-panel {
-  view-timeline: --bar-panel;
-}
-
+/*
+ * Painéis da home (SystemsSection). Com o GSAP, [data-scroll], a rolagem leva --native e --pier de
+ * 0 a 1. Sem ele, a troca acontece no hover e no foco, e no toque fica só a dock.
+ */
 @utility panel-native {
-  transition:
-    translate 0.5s cubic-bezier(0.65, 0, 0.35, 1),
-    opacity 0.3s linear 0.1s;
+  .bar-panel[data-scroll] & {
+    translate: 0 calc(var(--native, 0) * 160%);
+    opacity: calc(1 - var(--native, 0));
+  }
 
-  .bar-panel:is(:hover, :focus-visible) & {
+  .bar-panel:not([data-scroll]) & {
+    transition:
+      translate 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.3s linear 0.1s;
+  }
+
+  .bar-panel:not([data-scroll]):is(:hover, :focus-visible) & {
     translate: 0 160%;
     opacity: 0;
   }
 
   @media (hover: none) {
-    translate: 0 160%;
-    opacity: 0;
-
-    @media (prefers-reduced-motion: no-preference) {
-      @supports (animation-timeline: view()) {
-        translate: 0 0;
-        opacity: 1;
-        animation: panel-leave linear both;
-        animation-timeline: --bar-panel;
-        animation-range: cover 38% cover 46%;
-      }
+    .bar-panel:not([data-scroll]) & {
+      translate: 0 160%;
+      opacity: 0;
     }
   }
 }
 
 @utility panel-pier {
-  transition:
-    translate 0.65s cubic-bezier(0.2, 0.9, 0.25, 1.08) 0.15s,
-    opacity 0.25s linear 0.15s;
+  .bar-panel[data-scroll] & {
+    translate: 0 calc((1 - var(--pier, 0)) * 160%);
+    opacity: calc(var(--pier, 0) * 3);
+  }
+
+  .bar-panel:not([data-scroll]) & {
+    transition:
+      translate 0.65s cubic-bezier(0.2, 0.9, 0.25, 1.08) 0.15s,
+      opacity 0.25s linear 0.15s;
+  }
 
   @media (hover: hover) {
-    .bar-panel:not(:hover, :focus-visible) & {
+    .bar-panel:not([data-scroll], :hover, :focus-visible) & {
       translate: 0 160%;
       opacity: 0;
       transition-delay: 0s;
     }
   }
+}
 
-  @media (hover: none) and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: panel-arrive linear both;
-      animation-timeline: --bar-panel;
-      animation-range: cover 44% cover 54%;
-    }
+@utility panel-sun {
+  .bar-panel[data-scroll] & {
+    translate: 0 calc((1 - var(--pier, 0)) * 62%);
   }
 }
 
@@ -590,26 +589,9 @@ html.intro-lock {
   }
 }
 
-/* Texto que acende palavra por palavra (Manifesto): --w é a posição dela e --words, o total. */
-@keyframes word-light {
-  from {
-    opacity: 0.16;
-  }
-}
-
-@utility word-stage {
-  view-timeline: --word-stage;
-}
-
+/* Texto que acende palavra por palavra (Manifesto). */
 @utility word-light {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: word-light linear both;
-      animation-timeline: --word-stage;
-      animation-range: cover calc(22% + var(--w) / var(--words) * 34%) cover
-        calc(28% + var(--w) / var(--words) * 34%);
-    }
-  }
+  opacity: calc(1 - var(--off, 0) * 0.84);
 }
 
 @utility stage-wall {
@@ -619,39 +601,14 @@ html.intro-lock {
 }
 
 /* Linha que acende ao chegar perto do meio da tela e continua acesa. */
-@keyframes row-light {
-  from {
-    opacity: 0.28;
-  }
-}
-
 @utility row-light {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: row-light linear both;
-      animation-timeline: view();
-      animation-range: cover 12% cover 38%;
-    }
-  }
+  opacity: calc(1 - var(--off, 0) * 0.72);
 }
 
 /* Trilho dos passos de instalação: enche conforme a lista passa pela tela. */
-@keyframes rail-fill {
-  from {
-    scale: 1 0;
-  }
-}
-
 @utility rail-fill {
   transform-origin: top;
-
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: rail-fill linear both;
-      animation-timeline: view();
-      animation-range: cover 25% cover 60%;
-    }
-  }
+  scale: 1 calc(1 - var(--off, 0));
 }
 
 /* Resposta da FAQ abre com a altura animada onde o navegador souber interpolar até auto. */
@@ -672,6 +629,11 @@ html.intro-lock {
     block-size: auto;
     opacity: 1;
   }
+}
+
+/* Marca gigante do rodapé: some antes de chegar à borda de baixo. */
+@utility footer-mark {
+  mask: linear-gradient(to bottom, #000 5%, transparent);
 }
 
 @utility scrollbar-none {

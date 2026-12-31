@@ -8,6 +8,7 @@ import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { Manifesto } from "@/components/Manifesto";
 import { OSProvider } from "@/components/OSProvider";
+import { Reviews } from "@/components/Reviews";
 import { SkipLink } from "@/components/SkipLink";
 import { SystemsSection } from "@/components/SystemsSection";
 import { WidgetsGallery } from "@/components/WidgetsGallery";
@@ -30,11 +31,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <OSProvider downloads={getDownloads(t.downloads, version)}>
         <Header t={t.nav} notes={t.systems.notes} locale={lang} page="home" />
         <main id="content" className="overflow-x-clip">
-          <Hero t={t.hero} demo={t.demo} />
+          <Hero t={t.hero} demo={t.demo} community={t.community} locale={lang} />
           <Manifesto text={t.manifesto} />
           <Features t={t.features} />
           <WidgetsGallery t={t.widgets} demo={t.demo} />
           <SystemsSection t={t} locale={lang} />
+          <Reviews t={t.reviews} locale={lang} />
           <Faq
             title={t.faq.title}
             items={t.faq.items}
@@ -44,7 +46,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <Download t={t} locale={lang} />
         </main>
       </OSProvider>
-      <Footer t={t.footer} platform={t.platformPage} locale={lang} />
+      <Footer t={t.footer} platform={t.platformPage} legal={t.legal} locale={lang} />
       <JsonLd data={buildJsonLd({ t, locale: lang, version, page: "home" })} />
     </>
   );

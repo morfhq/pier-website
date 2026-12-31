@@ -218,7 +218,7 @@ export const platformsEn: Platforms = {
       {
         title: "Run the installer as your normal user",
         body: "It downloads the latest AppImage, verifies it, and adds Pier to your application menu.",
-        code: "curl -fsSL https://github.com/pier-dock/pier-dock/releases/latest/download/install.sh | sh",
+        code: "curl -fsSL https://github.com/morfhq/pier-dock/releases/latest/download/install.sh | sh",
       },
       {
         title: "On GNOME, install the extension",

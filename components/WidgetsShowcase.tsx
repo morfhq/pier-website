@@ -61,8 +61,8 @@ const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: r
 
 /**
  * Fileira infinita: o grupo de widgets aparece duas vezes (a cópia é só visual) e a posição dá a
- * volta a cada largura de grupo, então nunca chega ao fim. Anda sozinha e se arrasta com o dedo,
- * continuando com a inércia do arrasto.
+ * volta a cada largura de grupo, então nunca chega ao fim. Anda sozinha, acelera com a rolagem da
+ * página e se arrasta com o dedo, continuando com a inércia do arrasto.
  */
 function MarqueeRow({ items, speed }: { items: ShowcaseItem[]; speed: number }) {
   const track = useRef<HTMLDivElement>(null);
@@ -114,12 +114,22 @@ function MarqueeRow({ items, speed }: { items: ShowcaseItem[]; speed: number }) 
     const up = () => {
       dragging = false;
     };
+    // A rolagem da página empurra a fileira no sentido em que ela já anda.
+    let scrolled = window.scrollY;
+    const nudge = () => {
+      const by = Math.abs(window.scrollY - scrolled);
+      scrolled = window.scrollY;
+      if (dragging || reduced) return;
+      velocity = Math.max(-500, Math.min(500, velocity + Math.sign(speed) * by * 1.6));
+    };
+    window.addEventListener("scroll", nudge, { passive: true });
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", up);
     el.addEventListener("pointercancel", up);
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", nudge);
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);

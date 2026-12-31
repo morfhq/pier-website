@@ -2,7 +2,7 @@
 
 import type { Dictionary } from "@/lib/i18n";
 import { osList, type OS } from "@/lib/os";
-import { CheckIcon, DownloadIcon, LinkIcon } from "./icons";
+import { CheckIcon, LinkIcon, osIcon } from "./icons";
 import { introOrder } from "./intro";
 import { useOS } from "./OSProvider";
 import { useCopy } from "./useCopy";
@@ -22,6 +22,7 @@ export function HeroCta({ t, only }: HeroCtaProps) {
   const { os: current, isMobile, setOs, downloads } = useOS();
   const os = only ?? current;
   const { copied, copy } = useCopy();
+  const OsIcon = osIcon[os];
   const others = osList.filter((o) => o !== os);
 
   return (
@@ -38,7 +39,7 @@ export function HeroCta({ t, only }: HeroCtaProps) {
           </button>
         ) : (
           <a href={downloads[os].url} className={ctaButton}>
-            <DownloadIcon size={17} />
+            <OsIcon size={17} />
             {downloads[os].button}
           </a>
         )}

@@ -23,11 +23,11 @@ function FeatureCard({ id, title, className, clip = true, children }: FeatureCar
   const titleId = `feature-${id}`;
   return (
     <article
-      className={`group relative flex flex-col gap-3 ${clip ? "overflow-hidden" : ""} rounded-xl border border-line-8 bg-surface p-8 transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:[transform:translateY(-4px)] hover:border-line-16 hover:bg-surface-hover hover:shadow-card-hover ${className}`}
+      className={`group spot-card relative flex flex-col gap-3 ${clip ? "overflow-hidden" : ""} rounded-xl border border-line-8 bg-surface p-8 transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:[transform:translateY(-4px)] hover:border-line-16 hover:bg-surface-hover hover:shadow-card-hover ${className}`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(70%_60%_at_50%_0%,var(--color-line-10),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(340px_circle_at_var(--px,50%)_var(--py,0%),var(--color-line-10),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
       <h3 id={titleId} className="relative m-0 text-[22px] font-semibold tracking-[-0.02em]">
         {title}
@@ -74,6 +74,7 @@ export function Features({ t }: { t: Dictionary["features"] }) {
               cell={11}
               gap={3}
               radius={2.5}
+              sweep
               label={t.github.mapLabel}
               className="relative mt-auto transition-[filter] duration-500 group-hover:brightness-150 group-hover:saturate-150"
             />
@@ -96,11 +97,11 @@ export function Features({ t }: { t: Dictionary["features"] }) {
             />
             <p className={`${cardBody} max-w-[460px]`}>{t.claude.body}</p>
             <div aria-hidden="true" className="relative mt-auto flex justify-center pt-12">
-              <div className="relative flex h-14 items-center gap-1 rounded-xl px-2 glass-dock sm:h-16">
+              <div className="dock-stage relative flex h-14 items-center gap-1 rounded-xl px-2 glass-dock sm:h-16">
                 {apps.map((a, i) => (
                   <span
                     key={a.id}
-                    className="flex h-12 w-10 flex-col items-center justify-center gap-1 sm:h-14 sm:w-12"
+                    className="flex h-12 w-10 dock-pop flex-col items-center justify-center gap-1 sm:h-14 sm:w-12"
                   >
                     <Image
                       src={a.icon}
@@ -141,15 +142,15 @@ export function Features({ t }: { t: Dictionary["features"] }) {
           <FeatureCard
             id="glass"
             title={t.glass.title}
-            className="min-h-[280px] flex-[1_1_300px] reveal"
+            className="scroll-drift min-h-[280px] flex-[1_1_300px] reveal"
           >
             <div
               aria-hidden="true"
-              className="absolute -right-[60px] -bottom-20 size-[260px] rounded-full bg-wall-blue opacity-90 blur-[60px] transition-transform duration-700 ease-out group-hover:[transform:translate(-90px,-30px)]"
+              className="absolute -right-[60px] -bottom-20 size-[260px] [translate:calc(var(--drift,0)*70px)_calc(var(--drift,0)*50px)] rounded-full bg-wall-blue opacity-90 blur-[60px] transition-[transform] duration-700 ease-out group-hover:[transform:translate(-90px,-30px)]"
             />
             <div
               aria-hidden="true"
-              className="absolute right-20 -bottom-10 size-[200px] rounded-full bg-wall-rose opacity-90 blur-[50px] transition-transform duration-700 ease-out group-hover:[transform:translate(110px,-20px)]"
+              className="absolute right-20 -bottom-10 size-[200px] [translate:calc(var(--drift,0)*-90px)_calc(var(--drift,0)*40px)] rounded-full bg-wall-rose opacity-90 blur-[50px] transition-[transform] duration-700 ease-out group-hover:[transform:translate(110px,-20px)]"
             />
             <p className={cardBody}>{t.glass.body}</p>
             <div

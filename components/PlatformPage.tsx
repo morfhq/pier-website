@@ -112,7 +112,7 @@ export async function PlatformPage({ params, page }: PlatformPageProps) {
               {copy.facts.map((fact) => (
                 <div
                   key={fact.term}
-                  className="grid gap-1 border-t border-line-8 py-5 text-[15px] leading-[1.6] sm:grid-cols-[180px_1fr] sm:gap-6"
+                  className="grid gap-1 border-t border-line-8 py-5 text-[15px] leading-[1.6] row-light sm:grid-cols-[180px_1fr] sm:gap-6"
                 >
                   <dt className="font-medium">{fact.term}</dt>
                   <dd className="m-0 min-w-0 wrap-anywhere text-fg-3">{fact.detail}</dd>
@@ -133,11 +133,11 @@ export async function PlatformPage({ params, page }: PlatformPageProps) {
                     <li key={p}>
                       <a
                         href={pagePath(lang, p)}
-                        className="group relative flex h-44 items-end gap-3 overflow-hidden rounded-3xl border border-line-10 p-6 text-xl font-semibold tracking-[-0.02em] transition-colors hover:border-line-18 hover:bg-surface"
+                        className="group scroll-drift relative flex h-44 items-end gap-3 overflow-hidden rounded-3xl border border-line-10 p-6 text-xl font-semibold tracking-[-0.02em] transition-colors hover:border-line-18 hover:bg-surface"
                       >
                         <Icon
                           size={200}
-                          className={`absolute -top-3 right-2 text-fg-3 transition-colors duration-300 dither-light group-hover:text-coral ${p === "linux" ? "max-sm:-right-10" : "max-sm:-right-24"}`}
+                          className={`absolute -top-3 right-2 [translate:0_calc(var(--drift,0)*36px)] text-fg-3 transition-colors duration-300 dither-light group-hover:text-coral ${p === "linux" ? "max-sm:-right-10" : "max-sm:-right-24"}`}
                         />
                         <span className="relative">
                           {fill(t.platformPage.linkTo, { os: downloads[pageOs[p]].label })}
@@ -152,7 +152,7 @@ export async function PlatformPage({ params, page }: PlatformPageProps) {
           </nav>
         </main>
       </OSProvider>
-      <Footer t={t.footer} platform={t.platformPage} locale={lang} />
+      <Footer t={t.footer} platform={t.platformPage} legal={t.legal} locale={lang} />
       <JsonLd data={buildJsonLd({ t, locale: lang, version, page })} />
     </div>
   );

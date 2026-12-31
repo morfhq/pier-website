@@ -1,3 +1,4 @@
+import { legalEn } from "./legal.en";
 import { platformsEn } from "./platforms.en";
 import type { Lead, Question } from "./platforms";
 
@@ -152,6 +153,13 @@ export const en = {
       linux: "On GNOME and KDE Plasma, Wayland or X11.",
     },
   },
+  reviews: {
+    title: { lead: "People using Pier.", rest: "What they say about it." } as Lead,
+  },
+  community: {
+    downloads: "{n} downloads",
+    stars: "stars on GitHub",
+  },
   faq: {
     title: { lead: "Questions.", rest: "Straight answers." } as Lead,
     items: [
@@ -193,11 +201,12 @@ export const en = {
       },
       {
         q: "Is Pier the same app as pierdock.app?",
-        a: "No, they are separate projects. This Pier is free and open source, and it runs on Windows, macOS, and Linux. Its official site is pierdock.dev and its code is at github.com/pier-dock/pier-dock.",
+        a: "No, they are separate projects. This Pier is free and open source, and it runs on Windows, macOS, and Linux. Its official site is pierdock.dev and its code is at github.com/morfhq/pier-dock.",
       },
     ] as Question[],
   },
   platforms: platformsEn,
+  legal: legalEn,
   platformPage: {
     navLabel: "Pier by system",
     linkTo: "Pier Dock for {os}",
@@ -277,11 +286,18 @@ export const en = {
   footer: {
     madeBy: "Made by the Pier Team",
     label: "Footer",
-    github: "GitHub",
-    githubLabel: "Pier's code on GitHub",
+    product: "Product",
+    widgets: "Widgets",
+    resources: "Resources",
+    guide: "User guide",
+    faq: "Questions",
     releases: "Release notes",
-    releasesLabel: "Pier release notes",
+    project: "Project",
+    github: "GitHub",
     issues: "Report an issue",
+    morf: "Morf",
+    legal: "Legal",
+    license: "License",
   },
 };
 

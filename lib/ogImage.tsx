@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { brand } from "@/lib/brand";
 import { getDictionary, type Locale } from "@/lib/i18n";
-import { pageOs, type PageId } from "@/lib/pages";
+import { pageOs, type ProductPageId } from "@/lib/pages";
 
 const size = { width: 1200, height: 630 };
 
@@ -32,7 +32,7 @@ async function loadAssets() {
  * Desenha a imagem de compartilhamento de uma página. Só `pnpm og` chama isto: os PNGs ficam em
  * public/og, porque como rota eles respondiam 500 na Vercel.
  */
-export async function renderOgImage({ locale, page }: { locale: Locale; page: PageId }) {
+export async function renderOgImage({ locale, page }: { locale: Locale; page: ProductPageId }) {
   const t = getDictionary(locale);
   const home = page === "home";
   const title = page === "home" ? t.hero.titleTop : t.platforms[pageOs[page]].title;

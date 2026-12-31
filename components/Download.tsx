@@ -11,14 +11,12 @@ export function Download({ t, locale }: { t: Dictionary; locale: Locale }) {
       aria-labelledby="download-title"
       className="relative flex flex-col items-center overflow-clip border-t border-line-8 px-6 pt-28 text-center lg:pt-36"
     >
-      <TwoTone
-        id="download-title"
-        t={{ lead: t.download.title, rest: t.download.subtitle }}
-        className="reveal-blur"
-      />
+      <TwoTone id="download-title" t={{ lead: t.download.title, rest: t.download.subtitle }} />
       <DownloadPanel t={t.download} hero={t.hero} locale={locale} />
 
-      <LogoSpin className="mt-4 mb-6 h-[clamp(260px,30vw,390px)] w-full max-w-[640px]" />
+      <div className="mt-4 mb-6 flex w-full logo-rise justify-center">
+        <LogoSpin className="h-[clamp(260px,30vw,390px)] w-full max-w-[640px]" />
+      </div>
     </section>
   );
 }

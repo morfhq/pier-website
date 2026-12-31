@@ -1,4 +1,5 @@
 import type { Dictionary } from "./en";
+import { legalPtBR } from "./legal.pt-BR";
 import { platformsPtBR } from "./platforms.pt-BR";
 
 export const ptBR: Dictionary = {
@@ -152,6 +153,13 @@ export const ptBR: Dictionary = {
       linux: "No GNOME e no KDE Plasma, em Wayland ou X11.",
     },
   },
+  reviews: {
+    title: { lead: "Quem usa o Pier.", rest: "O que dizem dele." },
+  },
+  community: {
+    downloads: "{n} downloads",
+    stars: "estrelas no GitHub",
+  },
   faq: {
     title: { lead: "Perguntas.", rest: "Respostas diretas." },
     items: [
@@ -193,11 +201,12 @@ export const ptBR: Dictionary = {
       },
       {
         q: "O Pier é o mesmo app que o pierdock.app?",
-        a: "Não, são projetos diferentes. Este Pier é gratuito, de código aberto e funciona no Windows, macOS e Linux. O site oficial é pierdock.dev e o código fica em github.com/pier-dock/pier-dock.",
+        a: "Não, são projetos diferentes. Este Pier é gratuito, de código aberto e funciona no Windows, macOS e Linux. O site oficial é pierdock.dev e o código fica em github.com/morfhq/pier-dock.",
       },
     ],
   },
   platforms: platformsPtBR,
+  legal: legalPtBR,
   platformPage: {
     navLabel: "Pier por sistema",
     linkTo: "Pier Dock para {os}",
@@ -276,10 +285,17 @@ export const ptBR: Dictionary = {
   footer: {
     madeBy: "Feito pelo Pier Team",
     label: "Rodapé",
-    github: "GitHub",
-    githubLabel: "Código do Pier no GitHub",
+    product: "Produto",
+    widgets: "Widgets",
+    resources: "Ajuda",
+    guide: "Guia de uso",
+    faq: "Perguntas",
     releases: "Notas de versão",
-    releasesLabel: "Notas de versão do Pier",
+    project: "Projeto",
+    github: "GitHub",
     issues: "Reportar problema",
+    morf: "Morf",
+    legal: "Legal",
+    license: "Licença",
   },
 };

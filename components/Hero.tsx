@@ -1,11 +1,18 @@
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
+import { Community } from "./Community";
 import { DockDemoLazy } from "./DockDemo/DockDemoLazy";
 import { DockStage } from "./DockDemo/DockStage";
 import { HeroCta } from "./HeroCta";
 import { introOrder } from "./intro";
 import { IntroScript } from "./IntroScript";
+import { SunDots } from "./SunDots";
 
-type HeroProps = { t: Dictionary["hero"]; demo: Dictionary["demo"] };
+type HeroProps = {
+  t: Dictionary["hero"];
+  demo: Dictionary["demo"];
+  community: Dictionary["community"];
+  locale: Locale;
+};
 
 /*
  * A seção ocupa o resto da primeira tela (descontando os 72px do menu: 16 de margem + 56 da
@@ -13,7 +20,7 @@ type HeroProps = { t: Dictionary["hero"]; demo: Dictionary["demo"] };
  * o respiro do topo e o título encolhem com a altura (svh); se ainda faltar espaço, quem
  * encolhe é o bloco de texto (min-h-0), nunca a área da dock.
  */
-export function Hero({ t, demo }: HeroProps) {
+export function Hero({ t, demo, community, locale }: HeroProps) {
   return (
     <section
       id="top"
@@ -29,8 +36,10 @@ export function Hero({ t, demo }: HeroProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[560px] intro-late overflow-hidden"
       >
-        <div className="absolute bottom-[-660px] left-1/2 -ml-[750px] h-[1040px] w-[1500px] sun-halo" />
-        <div className="absolute inset-0 dither-sun" />
+        <div id="hero-sun" className="absolute inset-0">
+          <div className="absolute bottom-[-660px] left-1/2 -ml-[750px] h-[1040px] w-[1500px] sun-halo" />
+          <SunDots />
+        </div>
         <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-page to-page/0" />
       </div>
       <div
@@ -54,6 +63,7 @@ export function Hero({ t, demo }: HeroProps) {
           {t.subtitle}
         </p>
         <HeroCta t={t} />
+        <Community t={community} locale={locale} />
       </div>
       <DockStage label={t.demoLabel}>
         <DockDemoLazy t={demo} />

@@ -218,7 +218,7 @@ export const platformsPtBR: Platforms = {
       {
         title: "Rode o instalador com seu usuário normal",
         body: "Ele baixa o AppImage mais recente, confere o arquivo e põe o Pier no menu de aplicativos.",
-        code: "curl -fsSL https://github.com/pier-dock/pier-dock/releases/latest/download/install.sh | sh",
+        code: "curl -fsSL https://github.com/morfhq/pier-dock/releases/latest/download/install.sh | sh",
       },
       {
         title: "No GNOME, instale a extensão",

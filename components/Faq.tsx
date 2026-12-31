@@ -11,7 +11,7 @@ export function Faq({ title, items, linkTo, locale }: FaqProps) {
     <SplitSection id="faq" t={title}>
       <div className="border-b border-line-8">
         {items.map((item) => (
-          <details key={item.q} className="group faq-item border-t border-line-8">
+          <details key={item.q} className="group faq-item border-t border-line-8 row-light">
             <summary className="flex cursor-pointer list-none items-center gap-6 py-5 text-[17px] font-medium tracking-[-0.01em] text-fg-2 transition-colors group-open:text-fg hover:text-fg [&::-webkit-details-marker]:hidden">
               <h3 className="m-0 flex-1 font-[inherit] text-[length:inherit]">{item.q}</h3>
               <svg

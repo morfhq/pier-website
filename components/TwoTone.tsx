@@ -7,7 +7,7 @@ export function TwoTone({ id, t, className = "" }: TwoToneProps) {
   return (
     <h2
       id={id}
-      className={`m-0 text-[clamp(26px,2.8vw,34px)] leading-[1.16] font-semibold tracking-[-0.03em] text-balance ${className}`}
+      className={`m-0 reveal text-[clamp(26px,2.8vw,34px)] leading-[1.16] font-semibold tracking-[-0.03em] text-balance ${className}`}
     >
       {t.lead} <span className="block text-fg-4">{t.rest}</span>
     </h2>

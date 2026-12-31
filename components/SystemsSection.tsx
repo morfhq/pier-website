@@ -5,8 +5,8 @@ import { NativeBar, PierBar } from "./SystemBars";
 import { TwoTone } from "./TwoTone";
 
 /**
- * Um painel por sistema, cada um levando à sua página. A barra do sistema dá lugar à dock no
- * hover e no foco; em telas de toque, conforme a rolagem (panel-native e panel-pier).
+ * Um painel por sistema, cada um levando à sua página. A barra do sistema dá lugar à dock com a
+ * rolagem, um painel de cada vez (Motion.tsx); sem o GSAP, no hover e no foco.
  */
 export function SystemsSection({ t, locale }: { t: Dictionary; locale: Locale }) {
   return (
@@ -24,13 +24,13 @@ export function SystemsSection({ t, locale }: { t: Dictionary; locale: Locale })
               <li key={page}>
                 <a
                   href={pagePath(locale, page)}
-                  className="group flex h-full flex-col rounded-3xl border border-line-10 p-2 transition-colors duration-300 bar-panel hover:border-line-18 hover:bg-surface"
+                  className="group bar-panel flex h-full flex-col rounded-3xl border border-line-10 p-2 transition-colors duration-300 hover:border-line-18 hover:bg-surface"
                 >
                   <span
                     aria-hidden="true"
                     className="relative block h-[230px] overflow-hidden rounded-[17px] stage-wall"
                   >
-                    <span className="absolute inset-0 dither-sun-small" />
+                    <span className="absolute inset-0 panel-sun dither-sun-small" />
                     <span className="absolute inset-x-0 bottom-0 block panel-native">
                       <NativeBar os={os} demo={t.demo} compact />
                     </span>
