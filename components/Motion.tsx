@@ -11,21 +11,31 @@ type Gsap = Awaited<ReturnType<typeof loadGsap>>["gsap"];
  */
 const rows = [
   { selector: ".reveal", start: "top 96%", end: "top 62%" },
-  { selector: ".reveal-blur", start: "top 100%", end: "top 58%" },
-  { selector: ".row-light", start: "top 86%", end: "top 60%" },
-  { selector: ".rail-fill", start: "top 72%", end: "bottom 52%" },
-] as const;
+  { selector: ".reveal-blur", start: "top 100%", end: "top 66%" },
+  { selector: ".row-light", start: "top 90%", end: "top 64%" },
+  { selector: ".rail-fill", start: "top 72%", end: "bottom 52%", ease: "none" },
+  // Uma coluna de cada vez: o mapa tem 52 semanas.
+  { selector: ".grid-sweep", start: "top 88%", end: "top 42%", ease: "steps(52)" },
+  { selector: ".sun-rise", start: "top 100%", end: "top 45%" },
+  { selector: ".logo-rise", start: "top 100%", end: "top 45%" },
+];
 
 function scroll(gsap: Gsap) {
-  for (const { selector, start, end } of rows) {
+  for (const { selector, start, end, ease = "power2.out" } of rows) {
     for (const el of gsap.utils.toArray<HTMLElement>(selector)) {
       gsap.fromTo(
         el,
         { "--off": 1 },
         {
           "--off": 0,
-          ease: selector === ".rail-fill" ? "none" : "power2.out",
-          scrollTrigger: { trigger: el, start, end, scrub: 0.5 },
+          ease,
+          // clamp: o que já nasce na tela, ou fica perto do fim da página, também chega ao final.
+          scrollTrigger: {
+            trigger: el,
+            start: `clamp(${start})`,
+            end: `clamp(${end})`,
+            scrub: 0.5,
+          },
         },
       );
     }
@@ -43,6 +53,51 @@ function scroll(gsap: Gsap) {
       },
     );
   }
+
+  // Os apps chegam à dock um depois do outro.
+  for (const dock of gsap.utils.toArray<HTMLElement>(".dock-stage")) {
+    gsap.fromTo(
+      dock.querySelectorAll(".dock-pop"),
+      { "--off": 1 },
+      {
+        "--off": 0,
+        ease: "back.out(1.6)",
+        stagger: 0.3,
+        scrollTrigger: { trigger: dock, start: "top 94%", end: "top 62%", scrub: 0.5 },
+      },
+    );
+  }
+
+  // --drift vai de 1 a -1 enquanto o elemento cruza a tela; no meio dela, tudo está no lugar.
+  for (const el of gsap.utils.toArray<HTMLElement>(".scroll-drift")) {
+    gsap.fromTo(
+      el,
+      { "--drift": 1 },
+      {
+        "--drift": -1,
+        ease: "none",
+        scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 },
+      },
+    );
+  }
+
+  // Em cada painel, a barra do sistema desce, o sol nasce e a dock sobe. Lado a lado, um por vez.
+  gsap.utils.toArray<HTMLElement>(".bar-panel").forEach((panel, i) => {
+    const from = () => 70 - (innerWidth >= 1024 ? i : 1) * 12;
+    panel.dataset.scroll = "";
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: panel,
+          start: () => `top ${from()}%`,
+          end: () => `top ${from() - 26}%`,
+          scrub: 0.5,
+          invalidateOnRefresh: true,
+        },
+      })
+      .fromTo(panel, { "--native": 0 }, { "--native": 1, ease: "power2.in", duration: 0.45 }, 0)
+      .fromTo(panel, { "--pier": 0 }, { "--pier": 1, ease: "back.out(1.3)", duration: 0.6 }, 0.4);
+  });
 
   // O sol se põe atrás da dock enquanto o título sobe e some.
   const hero = document.getElementById("top");
@@ -115,9 +170,21 @@ export function Motion() {
         // Quem já está na tela quando o GSAP chega vai direto ao ponto certo, sem piscar.
         ScrollTrigger.refresh();
         for (const trigger of ScrollTrigger.getAll()) trigger.getTween?.()?.progress(1);
+        // Abrir uma pergunta ou filtrar os widgets muda a altura da página: refaz as contas.
+        let height = document.body.offsetHeight;
+        const resize = new ResizeObserver(() => {
+          if (document.body.offsetHeight === height) return;
+          height = document.body.offsetHeight;
+          settle.restart(true);
+        });
+        const settle = gsap.delayedCall(0.2, () => ScrollTrigger.refresh(true)).pause();
+        resize.observe(document.body);
         const stopLight = light(gsap);
         const stopSpots = spots();
         return () => {
+          resize.disconnect();
+          for (const panel of document.querySelectorAll(".bar-panel[data-scroll]"))
+            panel.removeAttribute("data-scroll");
           stopLight();
           stopSpots();
         };

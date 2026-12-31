@@ -11,6 +11,9 @@ type FooterProps = {
   locale: Locale;
 };
 
+/** As colunas sobem uma depois da outra. */
+const steps = ["", "reveal-step-1", "reveal-step-2", "reveal-step-3"];
+
 type FooterLink = { label: string; href: string };
 
 export function Footer({ t, platform, legal, locale }: FooterProps) {
@@ -58,8 +61,8 @@ export function Footer({ t, platform, legal, locale }: FooterProps) {
     <footer className="overflow-clip border-t border-line-8 px-6 pt-20">
       <div className="mx-auto max-w-[1112px] text-[15px]">
         <nav aria-label={t.label} className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
-          {columns.map((column) => (
-            <div key={column.title}>
+          {columns.map((column, i) => (
+            <div key={column.title} className={`reveal ${steps[i]}`}>
               <h2 className="m-0 text-[length:inherit] font-normal text-fg-4">{column.title}</h2>
               <ul className="m-0 mt-3.5 flex list-none flex-col gap-3.5 p-0">
                 {column.items.map(({ label, href }) => (

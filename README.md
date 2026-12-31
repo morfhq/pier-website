@@ -114,7 +114,7 @@ O layout inclui o `Analytics` da Vercel (`@vercel/analytics`), que conta as visi
 
 ### Animações
 
-As animações ao rolar usam o GSAP com ScrollTrigger (`components/Motion.tsx`). O CSS diz como cada elemento fica fora do lugar (`reveal`, `reveal-step-N`, `reveal-blur`, `row-light`, `word-light` e `rail-fill` em `app/globals.css`, todos em função de `--off`), e o GSAP leva `--off` de 1 a 0 conforme a página rola. Sem JavaScript e com `prefers-reduced-motion`, os elementos ficam no estado final, sem nada escondido. O GSAP é baixado depois da hidratação (`components/gsap.ts`). Os painéis de sistema da home, no toque, ainda usam `animation-timeline`.
+As animações ao rolar usam o GSAP com ScrollTrigger (`components/Motion.tsx`). O CSS diz como cada elemento fica fora do lugar (`reveal`, `reveal-step-N`, `reveal-blur`, `row-light`, `word-light`, `rail-fill`, `grid-sweep`, `dock-pop`, `sun-rise` e `logo-rise` em `app/globals.css`, todos em função de `--off`), e o GSAP leva `--off` de 1 a 0 conforme a página rola. Sem JavaScript e com `prefers-reduced-motion`, os elementos ficam no estado final, sem nada escondido. O GSAP é baixado depois da hidratação (`components/gsap.ts`). Dois casos fogem disso: `scroll-drift` recebe `--drift`, de 1 a -1 enquanto cruza a tela, e os painéis de sistema da home recebem `--native` e `--pier` (sem o GSAP, eles trocam no hover).
 
 O mouse acende os pontos do sol (`SunDots`), vira a logo que gira (`LogoSpin`) e, no rodapé, troca o cinza da marca por coral em dither, com um rastro que apaga aos poucos (`FooterMark`). Os contornos da marca ficam em `components/footerMarkPaths.ts`, tirados da Geist Bold.
 

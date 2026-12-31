@@ -332,6 +332,29 @@ html.intro-lock {
   filter: blur(calc(var(--off, 0) * 12px));
 }
 
+/* Mapa de contribuições: as semanas acendem da esquerda para a direita. */
+@utility grid-sweep {
+  clip-path: inset(0 calc(var(--off, 0) * 100%) 0 0);
+}
+
+/* Um app entrando na dock. */
+@utility dock-pop {
+  transform-origin: bottom;
+  opacity: calc(1 - var(--off, 0));
+  translate: 0 calc(var(--off, 0) * 60%);
+  scale: calc(1 - var(--off, 0) * 0.5);
+}
+
+@utility sun-rise {
+  translate: 0 calc(var(--off, 0) * 75%);
+}
+
+@utility logo-rise {
+  opacity: calc(1 - var(--off, 0));
+  translate: 0 calc(var(--off, 0) * 140px);
+  scale: calc(1 - var(--off, 0) * 0.35);
+}
+
 /*
  * Clawd andando (ver `Clawd.tsx`): vai de uma ponta à outra da trilha e volta, virando de lado
  * na metade do ciclo, enquanto o sprite balança como o `claude-walk` da dock. A trilha é um
@@ -415,70 +438,59 @@ html.intro-lock {
   }
 }
 
-/* Painéis da home (SystemsSection): a mesma troca no hover e no foco; no toque, pela rolagem. */
-@keyframes panel-leave {
-  to {
-    translate: 0 160%;
-    opacity: 0;
-  }
-}
-
-@keyframes panel-arrive {
-  from {
-    translate: 0 160%;
-    opacity: 0;
-  }
-}
-
-@utility bar-panel {
-  view-timeline: --bar-panel;
-}
-
+/*
+ * Painéis da home (SystemsSection). Com o GSAP, [data-scroll], a rolagem leva --native e --pier de
+ * 0 a 1. Sem ele, a troca acontece no hover e no foco, e no toque fica só a dock.
+ */
 @utility panel-native {
-  transition:
-    translate 0.5s cubic-bezier(0.65, 0, 0.35, 1),
-    opacity 0.3s linear 0.1s;
+  .bar-panel[data-scroll] & {
+    translate: 0 calc(var(--native, 0) * 160%);
+    opacity: calc(1 - var(--native, 0));
+  }
 
-  .bar-panel:is(:hover, :focus-visible) & {
+  .bar-panel:not([data-scroll]) & {
+    transition:
+      translate 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.3s linear 0.1s;
+  }
+
+  .bar-panel:not([data-scroll]):is(:hover, :focus-visible) & {
     translate: 0 160%;
     opacity: 0;
   }
 
   @media (hover: none) {
-    translate: 0 160%;
-    opacity: 0;
-
-    @media (prefers-reduced-motion: no-preference) {
-      @supports (animation-timeline: view()) {
-        translate: 0 0;
-        opacity: 1;
-        animation: panel-leave linear both;
-        animation-timeline: --bar-panel;
-        animation-range: cover 38% cover 46%;
-      }
+    .bar-panel:not([data-scroll]) & {
+      translate: 0 160%;
+      opacity: 0;
     }
   }
 }
 
 @utility panel-pier {
-  transition:
-    translate 0.65s cubic-bezier(0.2, 0.9, 0.25, 1.08) 0.15s,
-    opacity 0.25s linear 0.15s;
+  .bar-panel[data-scroll] & {
+    translate: 0 calc((1 - var(--pier, 0)) * 160%);
+    opacity: calc(var(--pier, 0) * 3);
+  }
+
+  .bar-panel:not([data-scroll]) & {
+    transition:
+      translate 0.65s cubic-bezier(0.2, 0.9, 0.25, 1.08) 0.15s,
+      opacity 0.25s linear 0.15s;
+  }
 
   @media (hover: hover) {
-    .bar-panel:not(:hover, :focus-visible) & {
+    .bar-panel:not([data-scroll], :hover, :focus-visible) & {
       translate: 0 160%;
       opacity: 0;
       transition-delay: 0s;
     }
   }
+}
 
-  @media (hover: none) and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: panel-arrive linear both;
-      animation-timeline: --bar-panel;
-      animation-range: cover 44% cover 54%;
-    }
+@utility panel-sun {
+  .bar-panel[data-scroll] & {
+    translate: 0 calc((1 - var(--pier, 0)) * 62%);
   }
 }
 
